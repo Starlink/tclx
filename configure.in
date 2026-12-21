@@ -129,6 +129,18 @@ TEA_ENABLE_SHARED
 TEA_CONFIG_CFLAGS
 
 #--------------------------------------------------------------------
+# The shared library is installed in $libdir (see LIB_RUNTIME_DIR in
+# Makefile.in).  On macOS record that location as its install name, so
+# that programs linked against it can find it at run time.
+#--------------------------------------------------------------------
+
+case $system in
+    Darwin-*)
+	SHLIB_LD="${SHLIB_LD} -install_name \${LIB_RUNTIME_DIR}/\${PKG_LIB_FILE}"
+	;;
+esac
+
+#--------------------------------------------------------------------
 # Set the default compiler switches based on the --enable-symbols option.
 #--------------------------------------------------------------------
 

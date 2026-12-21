@@ -100,6 +100,10 @@ pkgdatadir	= $(datadir)/$(PKG_DIR)
 pkglibdir	= $(libdir)/$(PKG_DIR)
 pkgincludedir	= $(includedir)/$(PKG_DIR)
 
+# The shared library is installed with the other libraries in $(libdir),
+# not in the package directory, so that applications can link against it.
+LIB_RUNTIME_DIR	= $(libdir)
+
 top_builddir	= .
 
 INSTALL		= @INSTALL@
@@ -264,7 +268,7 @@ $(PKG_LIB_FILE): $(PKG_OBJECTS)
 
 pkgIndex.tcl:
 	(echo 'package ifneeded Tclx $(PACKAGE_VERSION) \
-		[list load [file join $$dir $(PKG_LIB_FILE)] Tclx]'\
+		[list load [file join $$dir .. $(PKG_LIB_FILE)] Tclx]'\
 	) > pkgIndex.tcl
 
 #========================================================================
@@ -361,25 +365,25 @@ distclean: clean
 #========================================================================
 
 install-lib-binaries:
-	@mkdir -p $(DESTDIR)$(pkglibdir)
+	@mkdir -p $(DESTDIR)$(pkglibdir) $(DESTDIR)$(LIB_RUNTIME_DIR)
 	@list='$(lib_BINARIES)'; for p in $$list; do \
 	  if test -f $$p; then \
-	    echo " $(INSTALL_PROGRAM) $$p $(DESTDIR)$(pkglibdir)/$$p"; \
-	    $(INSTALL_PROGRAM) $$p $(DESTDIR)$(pkglibdir)/$$p; \
+	    echo " $(INSTALL_PROGRAM) $$p $(DESTDIR)$(LIB_RUNTIME_DIR)/$$p"; \
+	    $(INSTALL_PROGRAM) $$p $(DESTDIR)$(LIB_RUNTIME_DIR)/$$p; \
 	    stub=`echo $$p|sed -e "s/.*\(stub\).*/\1/"`; \
 	    if test "x$$stub" = "xstub"; then \
-		echo " $(RANLIB_STUB) $(DESTDIR)$(pkglibdir)/$$p"; \
-		$(RANLIB_STUB) $(DESTDIR)$(pkglibdir)/$$p; \
+		echo " $(RANLIB_STUB) $(DESTDIR)$(LIB_RUNTIME_DIR)/$$p"; \
+		$(RANLIB_STUB) $(DESTDIR)$(LIB_RUNTIME_DIR)/$$p; \
 	    else \
-		echo " $(RANLIB) $(DESTDIR)$(pkglibdir)/$$p"; \
-		$(RANLIB) $(DESTDIR)$(pkglibdir)/$$p; \
+		echo " $(RANLIB) $(DESTDIR)$(LIB_RUNTIME_DIR)/$$p"; \
+		$(RANLIB) $(DESTDIR)$(LIB_RUNTIME_DIR)/$$p; \
 	    fi; \
 	    ext=`echo $$p|sed -e "s/.*\.//"`; \
 	    if test "x$$ext" = "xdll"; then \
 		lib=`basename $$p|sed -e 's/.[^.]*$$//'`.lib; \
 		if test -f $$lib; then \
-		    echo " $(INSTALL_DATA) $$lib $(DESTDIR)$(pkglibdir)/$$lib"; \
-	            $(INSTALL_DATA) $$lib $(DESTDIR)$(pkglibdir)/$$lib; \
+		    echo " $(INSTALL_DATA) $$lib $(DESTDIR)$(LIB_RUNTIME_DIR)/$$lib"; \
+	            $(INSTALL_DATA) $$lib $(DESTDIR)$(LIB_RUNTIME_DIR)/$$lib; \
 		fi; \
 	    fi; \
 	  fi; \
@@ -422,7 +426,7 @@ Makefile: $(srcdir)/Makefile.in  $(top_builddir)/config.status
 
 uninstall-binaries:
 	list='$(lib_BINARIES)'; for p in $$list; do \
-	  rm -f $(DESTDIR)$(pkglibdir)/$$p; \
+	  rm -f $(DESTDIR)$(LIB_RUNTIME_DIR)/$$p; \
 	done
 	list='$(PKG_TCL_SOURCES)'; for p in $$list; do \
 	  p=`basename $$p`; \
