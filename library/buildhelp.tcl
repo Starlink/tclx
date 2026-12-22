@@ -15,7 +15,7 @@
 # software for any purpose.  It is provided "as is" without express or
 # implied warranty.
 #------------------------------------------------------------------------------
-# $Id: buildhelp.tcl,v 1.3 2005/03/25 19:32:48 hobbs Exp $
+# $Id: buildhelp.tcl,v 1.2 2004/12/02 20:49:37 hobbs Exp $
 #------------------------------------------------------------------------------
 #
 # For nroff man pages, the areas of text to extract are delimited with:

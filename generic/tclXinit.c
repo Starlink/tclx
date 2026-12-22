@@ -12,7 +12,7 @@
  * software for any purpose.  It is provided "as is" without express or
  * implied warranty.
  *-----------------------------------------------------------------------------
- * $Id: tclXinit.c,v 1.4 2005/03/24 05:11:15 hobbs Exp $
+ * $Id: tclXinit.c,v 1.3 2002/04/03 02:50:35 hobbs Exp $
  *-----------------------------------------------------------------------------
  */
 
@@ -38,7 +38,7 @@ static char initScript[] = "if {[info proc ::tclx::Init]==\"\"} {\n\
 /*
  * Prototypes of internal functions.
  */
-static int	Tclxcmd_Init _ANSI_ARGS_((Tcl_Interp *interp));
+static int	Tclxcmd_Init (Tcl_Interp *interp);
 
 
 /*-----------------------------------------------------------------------------
@@ -49,8 +49,7 @@ static int	Tclxcmd_Init _ANSI_ARGS_((Tcl_Interp *interp));
  *-----------------------------------------------------------------------------
  */
 int
-Tclx_Init (interp)
-    Tcl_Interp *interp;
+Tclx_Init (Tcl_Interp *interp)
 {
     if (Tclx_SafeInit(interp) != TCL_OK) {
 	return TCL_ERROR;
@@ -74,8 +73,7 @@ Tclx_Init (interp)
  *-----------------------------------------------------------------------------
  */
 int
-Tclx_SafeInit (interp)
-    Tcl_Interp *interp;
+Tclx_SafeInit (Tcl_Interp *interp)
 {
     if (
 #ifdef USE_TCL_STUBS
@@ -102,8 +100,7 @@ Tclx_SafeInit (interp)
  *-----------------------------------------------------------------------------
  */
 static int
-Tclxcmd_Init (interp)
-    Tcl_Interp *interp;
+Tclxcmd_Init (Tcl_Interp *interp)
 {
     /*
      * These are ok in safe interps.
@@ -112,6 +109,7 @@ Tclxcmd_Init (interp)
 	    PACKAGE_VERSION, TCLX_PATCHLEVEL);
 
     TclX_BsearchInit (interp);
+	TclX_CoalesceInit (interp);
     TclX_FstatInit (interp);
     TclX_FlockInit (interp);
     TclX_FilescanInit (interp);
@@ -124,6 +122,10 @@ Tclxcmd_Init (interp)
     TclX_ProfileInit (interp);
     TclX_SelectInit (interp);
     TclX_StringInit (interp);
+	
+	#if !defined(_WIN32) && !defined(_WIN64) 
+    TclX_ChannelFdInit(interp);
+	#endif
 
     if (!Tcl_IsSafe(interp)) {
 	/*
@@ -147,3 +149,5 @@ Tclxcmd_Init (interp)
 
     return TCL_OK;
 }
+
+/* vim: set ts=4 sw=4 sts=4 et : */

@@ -2,7 +2,7 @@
 INSTALLATION INSTRUCTIONS FOR EXTENDED TCL ON UNIX AND UNIX-LIKE SYSTEMS
 ------------------------------------------------------------------------
 
-$Id: INSTALL,v 8.19 2005/11/20 19:58:27 hobbs Exp $
+$Id: INSTALL,v 8.18 2002/12/17 21:52:10 hobbs Exp $
 
 See the toplevel README for updated TEA-based install instructions.
 This file remains for porting notes.

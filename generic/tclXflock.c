@@ -12,7 +12,7 @@
  * software for any purpose.  It is provided "as is" without express or
  * implied warranty.
  *-----------------------------------------------------------------------------
- * $Id: tclXflock.c,v 1.1 2001/10/24 23:31:48 hobbs Exp $
+ * $Id: tclXflock.c,v 8.7 1999/03/31 06:37:44 markd Exp $
  *-----------------------------------------------------------------------------
  */
 /* FIX: Need to add an interface to F_GETLK */
@@ -23,23 +23,23 @@
  * Prototypes of internal functions.
  */
 static int
-ParseLockUnlockArgs _ANSI_ARGS_((Tcl_Interp     *interp,
-                                 int             objc,
-                                 Tcl_Obj *CONST  objv[],
-                                 int             argIdx,
-                                 TclX_FlockInfo *lockInfoPtr));
+ParseLockUnlockArgs (Tcl_Interp     *interp,
+                     int             objc,
+                     Tcl_Obj *const  objv[],
+                     int             argIdx,
+                     TclX_FlockInfo *lockInfoPtr);
 
 static int
-TclX_FlockObjCmd _ANSI_ARGS_((ClientData clientData, 
-                              Tcl_Interp *interp,
-                              int         objc,
-                              Tcl_Obj    *CONST objv[]));
+TclX_FlockObjCmd (ClientData clientData, 
+                  Tcl_Interp *interp,
+                  int         objc,
+                  Tcl_Obj    *const objv[]);
 
 static int
-TclX_FunlockObjCmd _ANSI_ARGS_((ClientData clientData, 
-                             Tcl_Interp *interp,
-                             int         objc,
-                             Tcl_Obj    *CONST objv[]));
+TclX_FunlockObjCmd (ClientData clientData, 
+                     Tcl_Interp *interp,
+                     int         objc,
+                     Tcl_Obj    *const objv[]);
 
 
 /*-----------------------------------------------------------------------------
@@ -64,12 +64,11 @@ TclX_FunlockObjCmd _ANSI_ARGS_((ClientData clientData,
  *-----------------------------------------------------------------------------
  */
 static int
-ParseLockUnlockArgs (interp, objc, objv, argIdx, lockInfoPtr)
-    Tcl_Interp     *interp;
-    int             objc;
-    Tcl_Obj *CONST  objv[];
-    int             argIdx;
-    TclX_FlockInfo *lockInfoPtr;
+ParseLockUnlockArgs (Tcl_Interp     *interp,
+                     int             objc,
+                     Tcl_Obj *const  objv[],
+                     int             argIdx,
+                     TclX_FlockInfo *lockInfoPtr)
 {
     lockInfoPtr->start  = 0;
     lockInfoPtr->len    = 0;
@@ -122,11 +121,10 @@ ParseLockUnlockArgs (interp, objc, objv, argIdx, lockInfoPtr)
  *-----------------------------------------------------------------------------
  */
 static int
-TclX_FlockObjCmd (clientData, interp, objc, objv)
-    ClientData   clientData;
-    Tcl_Interp  *interp;
-    int          objc;
-    Tcl_Obj     *CONST objv[];
+TclX_FlockObjCmd (ClientData clientData, 
+                  Tcl_Interp *interp,
+                  int         objc,
+                  Tcl_Obj    *const objv[])
 {
     int argIdx;
     TclX_FlockInfo lockInfo;
@@ -207,11 +205,10 @@ TclX_FlockObjCmd (clientData, interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 static int
-TclX_FunlockObjCmd (clientData, interp, objc, objv)
-    ClientData   clientData;
-    Tcl_Interp  *interp;
-    int          objc;
-    Tcl_Obj     *CONST objv[];
+TclX_FunlockObjCmd (ClientData clientData, 
+                     Tcl_Interp *interp,
+                     int         objc,
+                     Tcl_Obj    *const objv[])
 {
     TclX_FlockInfo lockInfo;
 
@@ -234,8 +231,7 @@ TclX_FunlockObjCmd (clientData, interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 void
-TclX_FlockInit (interp)
-    Tcl_Interp *interp;
+TclX_FlockInit (Tcl_Interp *interp)
 {
     Tcl_CreateObjCommand (interp,
                           "flock",
@@ -250,3 +246,5 @@ TclX_FlockInit (interp)
                           (Tcl_CmdDeleteProc*) NULL);
 }
 
+
+/* vim: set ts=4 sw=4 sts=4 et : */

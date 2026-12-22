@@ -12,7 +12,7 @@
 # software for any purpose.  It is provided "as is" without express or
 # implied warranty.
 #------------------------------------------------------------------------------
-# $Id: runbuildhelp.tcl,v 8.1 2002/11/12 21:35:31 karll Exp $
+# $Id$
 #------------------------------------------------------------------------------
 #
 

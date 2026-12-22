@@ -13,20 +13,20 @@
  * software for any purpose.  It is provided "as is" without express or
  * implied warranty.
  *-----------------------------------------------------------------------------
- * $Id: tclXtest.c,v 1.2 2002/04/03 02:50:35 hobbs Exp $
+ * $Id: tclXtest.c,v 1.1 2001/10/24 23:31:48 hobbs Exp $
  *-----------------------------------------------------------------------------
  */
 
 #include "tclExtdInt.h"
 
 int
-Tclxtest_Init _ANSI_ARGS_((Tcl_Interp *interp));
+Tclxtest_Init (Tcl_Interp *interp);
 
 int
-TclObjTest_Init _ANSI_ARGS_((Tcl_Interp *interp));
+TclObjTest_Init (Tcl_Interp *interp);
 
 int
-Tcltest_Init _ANSI_ARGS_((Tcl_Interp *interp));
+Tcltest_Init (Tcl_Interp *interp);
 
 /*
  * Error handler proc that causes errors to come out in the same format as
@@ -42,16 +42,16 @@ static char errorHandler [] =
  * Prototypes of internal functions.
  */
 static int
-DoTestEval _ANSI_ARGS_((Tcl_Interp  *interp,
-                        char        *levelStr,
-                        char        *command,
-                        Tcl_Obj     *resultList));
+DoTestEval (Tcl_Interp  *interp,
+            char        *levelStr,
+            char        *command,
+            Tcl_Obj     *resultList);
 
 static int
-TclxTestEvalCmd _ANSI_ARGS_((ClientData    clientData,
-                             Tcl_Interp   *interp,
-                             int           argc,
-                             char        **argv));
+TclxTestEvalCmd (ClientData    clientData,
+                 Tcl_Interp   *interp,
+                 int           argc,
+                 char        **argv);
 
 
 /*-----------------------------------------------------------------------------
@@ -68,11 +68,10 @@ TclxTestEvalCmd _ANSI_ARGS_((ClientData    clientData,
  *-----------------------------------------------------------------------------
  */
 static int
-DoTestEval (interp, levelStr, command, resultList)
-    Tcl_Interp  *interp;
-    char        *levelStr;
-    char        *command;
-    Tcl_Obj     *resultList;
+DoTestEval (Tcl_Interp  *interp,
+            char        *levelStr,
+            char        *command,
+            Tcl_Obj     *resultList)
 {
     Interp *iPtr = (Interp *) interp;
     int code;
@@ -131,11 +130,10 @@ DoTestEval (interp, levelStr, command, resultList)
  *-----------------------------------------------------------------------------
  */
 static int
-TclxTestEvalCmd (clientData, interp, argc, argv)
-    ClientData    clientData;
-    Tcl_Interp   *interp;
-    int           argc;
-    char        **argv;
+TclxTestEvalCmd (ClientData    clientData,
+                 Tcl_Interp   *interp,
+                 int           argc,
+                 char        **argv)
 {
     int idx;
     Tcl_Obj *resultList;
@@ -170,8 +168,7 @@ TclxTestEvalCmd (clientData, interp, argc, argv)
  *-----------------------------------------------------------------------------
  */
 int
-Tclxtest_Init (interp)
-    Tcl_Interp *interp;
+Tclxtest_Init (Tcl_Interp *interp)
 {
     Tcl_CreateCommand (interp, "tclx_test_eval", TclxTestEvalCmd,
                        (ClientData) NULL, (Tcl_CmdDeleteProc*) NULL);
@@ -191,3 +188,5 @@ Tclxtest_Init (interp)
 }
 
 
+
+/* vim: set ts=4 sw=4 sts=4 et : */

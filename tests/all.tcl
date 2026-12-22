@@ -4,7 +4,9 @@
 # tests.  Execute it by invoking "source all.test" when running tcltest
 # in this directory.
 #
-# RCS: @(#) $Id: all.tcl,v 1.2 2002/04/02 02:29:43 hobbs Exp $
+# RCS: @(#) $Id: all.tcl,v 1.2 2002/03/29 05:06:52 hobbs Exp $
+
+package require Tclx
 
 if {[lsearch [namespace children] ::tcltest] == -1} {
     package require tcltest
@@ -16,6 +18,13 @@ set ::tcltest::testsDirectory [file dir [info script]]
 
 # We need to ensure that the testsDirectory is absolute
 ::tcltest::normalizePath ::tcltest::testsDirectory
+::tcltest::configure -testdir [file dirname [file normalize [info script]]]
+::tcltest::configure {*}$argv
+
+# Skip these tests on a per-build basis
+if {[info exists env(SKIPFILES)]} {
+	lappend ::tcltest::skipFiles {*}$env(SKIPFILES)
+}
 
 puts stdout "Tests running in interp:       [info nameofexecutable]"
 puts stdout "Tests running with pwd:        [pwd]"
@@ -37,31 +46,34 @@ if {[llength $::tcltest::matchFiles] > 0} {
 set timeCmd {clock format [clock seconds]}
 puts stdout "Tests began at [eval $timeCmd]"
 
-package require Tclx 8.4
+package require Tclx 8.6
+
+
+# Hook to determine if any of the tests failed. Then we can exit with
+# proper exit code: 0=all passed, 1=one or more failed
+proc tcltest::cleanupTestsHook {} {
+	variable numTests
+	set ::exitCode [expr {$numTests(Failed) > 0}]
+}
+
 
 # source each of the specified tests
 foreach file [lsort [::tcltest::getMatchingFiles]] {
-    set tail [file tail $file]
-    puts stdout $tail
-    if {[catch {source $file} msg]} {
-	puts stdout $msg
-    }
+	set tail [file tail $file]
+	puts stdout $tail
+	if {[catch {source $file} msg]} {
+		puts stdout $msg
+	}
 }
+# TODO: convert above to use ::tcltest::runAllTests?s
 
 # cleanup
 puts stdout "\nTests ended at [eval $timeCmd]"
 ::tcltest::cleanupTests 1
-return
 
-if 0 {
-    proc eq {a b} { cequal $a $b }
-    proc eq1 {a b} { string equal $a $b }
-    proc eq2 {a b} { foo $a $b}
-    interp alias {} foo {} string equal
-    set a [string repeat a 50]b
-    set b [string repeat a 50]b
-    set c [string repeat a 50]c
-    eq $a $b
-    eq1 $a $b
-    eq2 $a $b
+if {$exitCode == 1} {
+	puts "====== FAIL ====="
+	exit $exitCode
+} else {
+	puts "====== SUCCESS ====="
 }

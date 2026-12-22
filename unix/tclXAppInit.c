@@ -1,4 +1,4 @@
-/* 
+/*
  * tclXAppInit.c --
  *
  * Provides a default version of the Tcl_AppInit procedure for use with
@@ -13,7 +13,7 @@
  * software for any purpose.  It is provided "as is" without express or
  * implied warranty.
  *-----------------------------------------------------------------------------
- * $Id: tclXAppInit.c,v 8.1 2001/10/24 23:31:50 hobbs Exp $
+ * $Id: tclXAppInit.c,v 8.4 1999/03/31 06:37:53 markd Exp $
  *-----------------------------------------------------------------------------
  */
 
@@ -35,16 +35,9 @@ int (*tclDummyMathPtr)() = matherr;
  * This is the main program for the application.
  *-----------------------------------------------------------------------------
  */
-#ifdef __cplusplus
 int
 main (int    argc,
       char **argv)
-#else
-int
-main (argc, argv)
-    int    argc;
-    char **argv;
-#endif
 {
     TclX_Main(argc, argv, Tcl_AppInit);
     return 0;                   /* Needed only to prevent compiler warning. */
@@ -63,14 +56,7 @@ main (argc, argv)
  *  interp result if an error occurs.
  *-----------------------------------------------------------------------------
  */
-#ifdef __cplusplus
-int
 Tcl_AppInit (Tcl_Interp *interp)
-#else
-int
-Tcl_AppInit (interp)
-    Tcl_Interp *interp;
-#endif
 {
     if (Tcl_Init (interp) == TCL_ERROR) {
         return TCL_ERROR;
@@ -96,4 +82,4 @@ Tcl_AppInit (interp)
     return TCL_OK;
 }
 
-
+/* vim: set ts=4 sw=4 sts=4 et : */

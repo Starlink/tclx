@@ -12,7 +12,7 @@
  * software for any purpose.  It is provided "as is" without express or
  * implied warranty.
  *-----------------------------------------------------------------------------
- * $Id: tclXlgets.c,v 1.1 2001/10/24 23:31:48 hobbs Exp $
+ * $Id: tclXlgets.c,v 8.8 1999/03/31 06:37:45 markd Exp $
  *-----------------------------------------------------------------------------
  */
 /* 
@@ -40,24 +40,24 @@ typedef struct {
  * Prototypes of internal functions.
  */
 static int
-ReadListLine _ANSI_ARGS_((Tcl_Interp  *interp,
-                          ReadData    *dataPtr));
+ReadListLine (Tcl_Interp  *interp,
+              ReadData    *dataPtr);
 
 static int
-ReadListInit _ANSI_ARGS_((Tcl_Interp  *interp,
-                          Tcl_Channel  channel,
-                          ReadData    *dataPtr));
+ReadListInit (Tcl_Interp  *interp,
+              Tcl_Channel  channel,
+              ReadData    *dataPtr);
 
 static int
-ReadListElement _ANSI_ARGS_((Tcl_Interp  *interp,
-                             ReadData    *dataPtr,
-                             Tcl_Obj     *elemObjPtr));
+ReadListElement (Tcl_Interp  *interp,
+                 ReadData    *dataPtr,
+                 Tcl_Obj     *elemObjPtr);
 
 static int 
-TclX_LgetsObjCmd _ANSI_ARGS_((ClientData  clientData, 
-                             Tcl_Interp  *interp, 
-                             int          objc,
-                             Tcl_Obj     *CONST objv[]));
+TclX_LgetsObjCmd (ClientData  clientData, 
+                 Tcl_Interp  *interp, 
+                 int          objc,
+                 Tcl_Obj     *const objv[]);
 
 
 /*-----------------------------------------------------------------------------
@@ -75,9 +75,8 @@ TclX_LgetsObjCmd _ANSI_ARGS_((ClientData  clientData,
  *-----------------------------------------------------------------------------
  */
 static int
-ReadListLine (interp, dataPtr)
-    Tcl_Interp  *interp;
-    ReadData    *dataPtr;
+ReadListLine (Tcl_Interp  *interp,
+              ReadData    *dataPtr)
 {
     /*
      * Read the first line of the list. 
@@ -133,10 +132,9 @@ ReadListLine (interp, dataPtr)
  *-----------------------------------------------------------------------------
  */
 static int
-ReadListInit (interp, channel, dataPtr)
-    Tcl_Interp  *interp;
-    Tcl_Channel  channel;
-    ReadData    *dataPtr;
+ReadListInit (Tcl_Interp  *interp,
+              Tcl_Channel  channel,
+              ReadData    *dataPtr)
 {
     int rstat;
     char *p, *limit;
@@ -181,10 +179,9 @@ ReadListInit (interp, channel, dataPtr)
  *-----------------------------------------------------------------------------
  */
 static int
-ReadListElement (interp, dataPtr, elemObjPtr)
-    Tcl_Interp  *interp;
-    ReadData    *dataPtr;
-    Tcl_Obj     *elemObjPtr;
+ReadListElement (Tcl_Interp  *interp,
+                 ReadData    *dataPtr,
+                 Tcl_Obj     *elemObjPtr)
 {
     register char *p;
     char *cpStart;		/* Points to next byte to copy. */
@@ -408,12 +405,11 @@ ReadListElement (interp, dataPtr, elemObjPtr)
  *      See the user documentation.
  *-----------------------------------------------------------------------------
  */
-static int
-TclX_LgetsObjCmd (clientData, interp, objc, objv)
-    ClientData   clientData;
-    Tcl_Interp  *interp;
-    int          objc;
-    Tcl_Obj    *CONST objv[];
+static int 
+TclX_LgetsObjCmd (ClientData  clientData, 
+                 Tcl_Interp  *interp, 
+                 int          objc,
+                 Tcl_Obj     *const objv[])
 {
     Tcl_Channel channel;
     ReadData readData;
@@ -535,8 +531,7 @@ TclX_LgetsObjCmd (clientData, interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 void
-TclX_LgetsInit (interp)
-    Tcl_Interp *interp;
+TclX_LgetsInit (Tcl_Interp *interp)
 {
     Tcl_CreateObjCommand (interp,
                           "lgets",
@@ -545,3 +540,5 @@ TclX_LgetsInit (interp)
                           (Tcl_CmdDeleteProc*) NULL);
 }
 
+
+/* vim: set ts=8 sw=4 sts=4 et : */

@@ -13,23 +13,23 @@
  * software for any purpose.  It is provided "as is" without express or
  * implied warranty.
  *-----------------------------------------------------------------------------
- * $Id: tclXunixCmds.c,v 8.1 2001/10/24 23:31:50 hobbs Exp $
+ * $Id: tclXunixCmds.c,v 8.7 1999/03/31 06:37:53 markd Exp $
  *-----------------------------------------------------------------------------
  */
 
 #include "tclExtdInt.h"
 
-static int 
-TclX_ChrootObjCmd _ANSI_ARGS_((ClientData clientData,
-                              Tcl_Interp *interp, 
-			      int         objc,
-			      Tcl_Obj     *CONST objv[]));
+static int
+TclX_ChrootObjCmd (ClientData clientData,
+                  Tcl_Interp *interp,
+                  int         objc,
+			      Tcl_Obj     *const objv[]);
 
-static int 
-TclX_TimesObjCmd _ANSI_ARGS_((ClientData   clientData,
-                             Tcl_Interp  *interp,
-			     int          objc,
-			     Tcl_Obj      *CONST objv[]));
+static int
+TclX_TimesObjCmd (ClientData   clientData,
+                 Tcl_Interp  *interp,
+                 int          objc,
+                 Tcl_Obj      *const objv[]);
 
 
 /*-----------------------------------------------------------------------------
@@ -43,11 +43,10 @@ TclX_TimesObjCmd _ANSI_ARGS_((ClientData   clientData,
  *-----------------------------------------------------------------------------
  */
 static int
-TclX_ChrootObjCmd (clientData, interp, objc, objv)
-       ClientData  clientData;
-       Tcl_Interp *interp;
-       int         objc;
-       Tcl_Obj   *CONST objv[];
+TclX_ChrootObjCmd (ClientData clientData,
+                  Tcl_Interp *interp,
+                  int         objc,
+			      Tcl_Obj     *const objv[])
 {
     char   *chrootString;
     int     chrootStrLen;
@@ -77,11 +76,10 @@ TclX_ChrootObjCmd (clientData, interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 static int
-TclX_TimesObjCmd (clientData, interp, objc, objv)
-    ClientData  clientData;
-    Tcl_Interp *interp;
-    int         objc;
-    Tcl_Obj   *CONST objv[];
+TclX_TimesObjCmd (ClientData   clientData,
+                 Tcl_Interp  *interp,
+                 int          objc,
+                 Tcl_Obj      *const objv[])
 {
     struct tms tm;
     char       timesBuf [48];
@@ -91,7 +89,7 @@ TclX_TimesObjCmd (clientData, interp, objc, objv)
 
     times (&tm);
 
-    sprintf (timesBuf, "%ld %ld %ld %ld", 
+    sprintf (timesBuf, "%ld %ld %ld %ld",
              (long) TclXOSTicksToMS (tm.tms_utime),
              (long) TclXOSTicksToMS (tm.tms_stime),
              (long) TclXOSTicksToMS (tm.tms_cutime),
@@ -108,8 +106,7 @@ TclX_TimesObjCmd (clientData, interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 void
-TclX_PlatformCmdsInit (interp)
-    Tcl_Interp *interp;
+TclX_PlatformCmdsInit (Tcl_Interp *interp)
 {
     Tcl_CreateObjCommand (interp,
 			  "chroot",
@@ -117,11 +114,11 @@ TclX_PlatformCmdsInit (interp)
                           (ClientData) NULL,
 			  (Tcl_CmdDeleteProc *) NULL);
 
-    Tcl_CreateObjCommand (interp, 
+    Tcl_CreateObjCommand (interp,
 			  "times",
 			  TclX_TimesObjCmd,
                           (ClientData) NULL,
 			  (Tcl_CmdDeleteProc*) NULL);
-    
-}
 
+}
+/* vim: set ts=4 sw=4 sts=4 et : */

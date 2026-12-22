@@ -13,53 +13,53 @@
  * software for any purpose.  It is provided "as is" without express or
  * implied warranty.
  *-----------------------------------------------------------------------------
- * $Id: tclXoscmds.c,v 1.1 2001/10/24 23:31:48 hobbs Exp $
+ * $Id: tclXoscmds.c,v 8.11 2001/08/02 00:10:24 hobbs Exp $
  *-----------------------------------------------------------------------------
  */
 
 #include "tclExtdInt.h"
 
 static int 
-TclX_AlarmObjCmd _ANSI_ARGS_((ClientData clientData,
-                              Tcl_Interp *interp,
-                              int objc,
-                              Tcl_Obj *CONST objv[]));
+TclX_AlarmObjCmd (ClientData clientData,
+                  Tcl_Interp *interp,
+                  int objc,
+                  Tcl_Obj *const objv[]);
 
 static int 
-TclX_LinkObjCmd _ANSI_ARGS_((ClientData clientData,
-                             Tcl_Interp *interp,
-                             int objc,
-                             Tcl_Obj *CONST objv[]));
+TclX_LinkObjCmd (ClientData clientData,
+                 Tcl_Interp *interp,
+                 int objc,
+                 Tcl_Obj *const objv[]);
 
 static int 
-TclX_NiceObjCmd _ANSI_ARGS_((ClientData clientData,
-                             Tcl_Interp *interp,
-                             int objc,
-                             Tcl_Obj *CONST objv[]));
+TclX_NiceObjCmd (ClientData clientData,
+                 Tcl_Interp *interp,
+                 int objc,
+                 Tcl_Obj *const objv[]);
 
 static int 
-TclX_SleepObjCmd _ANSI_ARGS_((ClientData clientData,
-                              Tcl_Interp *interp,
-                              int objc,
-                              Tcl_Obj *CONST objv[]));
+TclX_SleepObjCmd (ClientData clientData,
+                  Tcl_Interp *interp,
+                  int objc,
+                  Tcl_Obj *const objv[]);
 
 static int 
-TclX_SyncObjCmd _ANSI_ARGS_((ClientData clientData,
-                             Tcl_Interp *interp,
-                             int objc,
-                             Tcl_Obj *CONST objv[]));
+TclX_SyncObjCmd (ClientData clientData,
+                 Tcl_Interp *interp,
+                 int objc,
+                 Tcl_Obj *const objv[]);
 
 static int 
-TclX_SystemObjCmd _ANSI_ARGS_((ClientData clientData,
-                               Tcl_Interp *interp,
-                               int objc,
-                               Tcl_Obj *CONST objv[]));
+TclX_SystemObjCmd (ClientData clientData,
+                   Tcl_Interp *interp,
+                   int objc,
+                   Tcl_Obj *const objv[]);
 
 static int 
-TclX_UmaskObjCmd _ANSI_ARGS_((ClientData clientData,
-                              Tcl_Interp *interp,
-                              int objc,
-                              Tcl_Obj *CONST objv[]));
+TclX_UmaskObjCmd (ClientData clientData,
+                  Tcl_Interp *interp,
+                  int objc,
+                  Tcl_Obj *const objv[]);
 
 
 /*-----------------------------------------------------------------------------
@@ -72,12 +72,11 @@ TclX_UmaskObjCmd _ANSI_ARGS_((ClientData clientData,
  *
  *-----------------------------------------------------------------------------
  */
-static int
-TclX_AlarmObjCmd (clientData, interp, objc, objv)
-    ClientData  clientData;
-    Tcl_Interp *interp;
-    int         objc;
-    Tcl_Obj   *CONST objv[];
+static int 
+TclX_AlarmObjCmd (ClientData clientData,
+                  Tcl_Interp *interp,
+                  int objc,
+                  Tcl_Obj *const objv[])
 {
     double seconds;
 
@@ -103,12 +102,11 @@ TclX_AlarmObjCmd (clientData, interp, objc, objv)
  *  Standard TCL results, may return the UNIX system error message.
  *-----------------------------------------------------------------------------
  */
-static int
-TclX_LinkObjCmd (clientData, interp, objc, objv)
-    ClientData  clientData;
-    Tcl_Interp *interp;
-    int         objc;
-    Tcl_Obj   *CONST objv[];
+static int 
+TclX_LinkObjCmd (ClientData clientData,
+                 Tcl_Interp *interp,
+                 int objc,
+                 Tcl_Obj *const objv[])
 {
     char *srcPath, *destPath;
     Tcl_DString  srcPathBuf, destPathBuf;
@@ -173,12 +171,11 @@ TclX_LinkObjCmd (clientData, interp, objc, objv)
  *
  *-----------------------------------------------------------------------------
  */
-static int
-TclX_NiceObjCmd (clientData, interp, objc, objv)
-    ClientData  clientData;
-    Tcl_Interp *interp;
-    int         objc;
-    Tcl_Obj   *CONST objv[];
+static int 
+TclX_NiceObjCmd (ClientData clientData,
+                 Tcl_Interp *interp,
+                 int objc,
+                 Tcl_Obj *const objv[])
 {
     Tcl_Obj    *resultPtr = Tcl_GetObjResult (interp);
     int         priorityIncr, priority;
@@ -223,12 +220,11 @@ TclX_NiceObjCmd (clientData, interp, objc, objv)
  *
  *-----------------------------------------------------------------------------
  */
-static int
-TclX_SleepObjCmd (clientData, interp, objc, objv)
-    ClientData  clientData;
-    Tcl_Interp *interp;
-    int         objc;
-    Tcl_Obj   *CONST objv[];
+static int 
+TclX_SleepObjCmd (ClientData clientData,
+                  Tcl_Interp *interp,
+                  int objc,
+                  Tcl_Obj *const objv[])
 {
     double time;
 
@@ -252,12 +248,11 @@ TclX_SleepObjCmd (clientData, interp, objc, objv)
  *
  *-----------------------------------------------------------------------------
  */
-static int
-TclX_SyncObjCmd (clientData, interp, objc, objv)
-    ClientData  clientData;
-    Tcl_Interp *interp;
-    int         objc;
-    Tcl_Obj   *CONST objv[];
+static int 
+TclX_SyncObjCmd (ClientData clientData,
+                 Tcl_Interp *interp,
+                 int objc,
+                 Tcl_Obj *const objv[])
 {
     Tcl_Channel  channel;
 
@@ -287,12 +282,11 @@ TclX_SyncObjCmd (clientData, interp, objc, objv)
  *      system cmdstr1 ?cmdstr2...?
  *-----------------------------------------------------------------------------
  */
-static int
-TclX_SystemObjCmd (clientData, interp, objc, objv)
-    ClientData  clientData;
-    Tcl_Interp *interp;
-    int         objc;
-    Tcl_Obj   *CONST objv[];
+static int 
+TclX_SystemObjCmd (ClientData clientData,
+                   Tcl_Interp *interp,
+                   int objc,
+                   Tcl_Obj *const objv[])
 {
     Tcl_Obj *cmdObjPtr;
     char *cmdStr;
@@ -323,12 +317,11 @@ TclX_SystemObjCmd (clientData, interp, objc, objv)
  *
  *-----------------------------------------------------------------------------
  */
-static int
-TclX_UmaskObjCmd (clientData, interp, objc, objv)
-    ClientData  clientData;
-    Tcl_Interp *interp;
-    int         objc;
-    Tcl_Obj   *CONST objv[];
+static int 
+TclX_UmaskObjCmd (ClientData clientData,
+                  Tcl_Interp *interp,
+                  int objc,
+                  Tcl_Obj *const objv[])
 {
     int    mask;
     char  *umaskString;
@@ -366,8 +359,7 @@ TclX_UmaskObjCmd (clientData, interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 void
-TclX_OsCmdsInit (interp)
-    Tcl_Interp *interp;
+TclX_OsCmdsInit (Tcl_Interp *interp)
 {
     Tcl_CreateObjCommand (interp,
 			  "alarm",
@@ -413,3 +405,5 @@ TclX_OsCmdsInit (interp)
 
 }
 
+
+/* vim: set ts=4 sw=4 sts=4 et : */

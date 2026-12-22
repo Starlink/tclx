@@ -13,7 +13,7 @@
  * software for any purpose.  It is provided "as is" without express or
  * implied warranty.
  *-----------------------------------------------------------------------------
- * $Id: tclXAppInit.c,v 1.1 2001/10/24 23:31:50 hobbs Exp $
+ * $Id: tclXAppInit.c,v 8.6 2000/07/11 04:42:02 welch Exp $
  *-----------------------------------------------------------------------------
  */
 

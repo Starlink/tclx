@@ -13,7 +13,7 @@
 # software for any purpose.  It is provided "as is" without express or
 # implied warranty.
 #------------------------------------------------------------------------------
-# $Id: buildidx.tcl,v 1.1 2001/10/24 23:31:48 hobbs Exp $
+# $Id: buildidx.tcl,v 8.7 1999/03/31 06:37:47 markd Exp $
 #------------------------------------------------------------------------------
 #
 

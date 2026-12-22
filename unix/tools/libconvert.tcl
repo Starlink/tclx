@@ -14,7 +14,7 @@
 # software for any purpose.  It is provided "as is" without express or
 # implied warranty.
 #------------------------------------------------------------------------------
-# $Id: libconvert.tcl,v 8.3 1999/03/31 06:37:59 markd Exp $
+# $Id$
 #------------------------------------------------------------------------------
 #
 

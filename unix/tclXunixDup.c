@@ -12,18 +12,13 @@
  * software for any purpose.  It is provided "as is" without express or
  * implied warranty.
  *-----------------------------------------------------------------------------
- * $Id: tclXunixDup.c,v 8.1 2001/10/24 23:31:50 hobbs Exp $
+ * $Id: tclXunixDup.c,v 8.5 1999/03/31 06:37:53 markd Exp $
  *-----------------------------------------------------------------------------
  */
 
 #include "tclExtdInt.h"
+#include <stdint.h>
 
-/*
- * Prototypes of internal functions.
- */
-static int
-ConvertFileHandle _ANSI_ARGS_((Tcl_Interp *interp,
-                               char       *handle));
 
 /*-----------------------------------------------------------------------------
  * ConvertFileHandle --
@@ -37,9 +32,8 @@ ConvertFileHandle _ANSI_ARGS_((Tcl_Interp *interp,
  *-----------------------------------------------------------------------------
  */
 static int
-ConvertFileHandle (interp, handle)
-    Tcl_Interp *interp;
-    char       *handle;
+ConvertFileHandle (Tcl_Interp *interp,
+                   char       *handle)
 {
     int fileId = -1;
 
@@ -77,16 +71,13 @@ ConvertFileHandle (interp, handle)
  *-----------------------------------------------------------------------------
  */
 Tcl_Channel
-TclXOSDupChannel (interp, srcChannel, mode, targetChannelId)
-    Tcl_Interp *interp;
-    Tcl_Channel srcChannel;
-    int         mode;
-    char       *targetChannelId;
+TclXOSDupChannel(Tcl_Interp *interp, Tcl_Channel srcChannel, int mode, char *targetChannelId)
 {
     ClientData handle;
-    Tcl_ChannelType *channelType;
+    const Tcl_ChannelType *channelType;
     Tcl_Channel newChannel = NULL;
-    int srcFileNum, newFileNum = -1;
+    intptr_t srcFileNum;
+    int newFileNum = -1;
 
     /*
      * On Unix, the channels we can dup share the same file for the read and
@@ -97,7 +88,7 @@ TclXOSDupChannel (interp, srcChannel, mode, targetChannelId)
     } else {
         Tcl_GetChannelHandle (srcChannel, TCL_WRITABLE, &handle);
     }
-    srcFileNum = (int) handle;
+    srcFileNum = (intptr_t) handle;
     channelType = Tcl_GetChannelType (srcChannel);
 
     /*
@@ -133,9 +124,9 @@ TclXOSDupChannel (interp, srcChannel, mode, targetChannelId)
     }
     
     if (STREQU (channelType->typeName, "tcp")) {
-        newChannel = Tcl_MakeTcpClientChannel ((ClientData) newFileNum);
+        newChannel = Tcl_MakeTcpClientChannel ((ClientData) (uintptr_t) newFileNum);
     } else {
-        newChannel = Tcl_MakeFileChannel ((ClientData) newFileNum,
+        newChannel = Tcl_MakeFileChannel ((ClientData) (uintptr_t) newFileNum,
                                           mode);
     }
     return newChannel;
@@ -159,9 +150,7 @@ TclXOSDupChannel (interp, srcChannel, mode, targetChannelId)
  *-----------------------------------------------------------------------------
  */
 Tcl_Channel
-TclXOSBindOpenFile (interp, fileNum)
-    Tcl_Interp *interp;
-    int         fileNum;
+TclXOSBindOpenFile(Tcl_Interp *interp, int fileNum)
 {
     int         fcntlMode;
     int         mode = 0;
@@ -230,9 +219,9 @@ TclXOSBindOpenFile (interp, fileNum)
     Tcl_ResetResult (interp);
 
     if (isSocket) {
-        channel = Tcl_MakeTcpClientChannel ((ClientData) fileNum);
+        channel = Tcl_MakeTcpClientChannel ((ClientData) (uintptr_t) fileNum);
     } else {
-        channel = Tcl_MakeFileChannel ((ClientData) fileNum,
+        channel = Tcl_MakeFileChannel ((ClientData) (uintptr_t) fileNum,
                                        mode);
     }
     Tcl_RegisterChannel (interp, channel);
@@ -277,4 +266,4 @@ TclXOSBindOpenFile (interp, fileNum)
     return NULL;
 }
 
-
+/* vim: set ts=4 sw=4 sts=4 et : */

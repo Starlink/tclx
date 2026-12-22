@@ -12,7 +12,7 @@
  * software for any purpose.  It is provided "as is" without express or
  * implied warranty.
  *-----------------------------------------------------------------------------
- * $Id: tclXprocess.c,v 1.1 2001/10/24 23:31:48 hobbs Exp $
+ * $Id: tclXprocess.c,v 8.11 2001/05/19 16:45:23 andreas_kupries Exp $
  *-----------------------------------------------------------------------------
  */
 
@@ -29,22 +29,22 @@
 #endif
 
 static int 
-TclX_ExeclObjCmd _ANSI_ARGS_((ClientData clientData,
-                              Tcl_Interp *interp,
-                              int objc,
-                              Tcl_Obj *CONST objv[]));
+TclX_ExeclObjCmd (ClientData clientData,
+                  Tcl_Interp *interp,
+                  int objc,
+                  Tcl_Obj *const objv[]);
 
 static int 
-TclX_ForkObjCmd _ANSI_ARGS_((ClientData clientData,
-                             Tcl_Interp *interp,
-                             int objc,
-                             Tcl_Obj *CONST objv[]));
+TclX_ForkObjCmd (ClientData clientData,
+                 Tcl_Interp *interp,
+                 int objc,
+                 Tcl_Obj *const objv[]);
 
 static int 
-TclX_WaitObjCmd _ANSI_ARGS_((ClientData clientData,
-                             Tcl_Interp *interp,
-                             int objc,
-                             Tcl_Obj *CONST objv[]));
+TclX_WaitObjCmd (ClientData clientData,
+                 Tcl_Interp *interp,
+                 int objc,
+                 Tcl_Obj *const objv[]);
 
 
 /*-----------------------------------------------------------------------------
@@ -53,12 +53,11 @@ TclX_WaitObjCmd _ANSI_ARGS_((ClientData clientData,
  *     fork
  *-----------------------------------------------------------------------------
  */
-static int
-TclX_ForkObjCmd (clientData, interp, objc, objv)
-    ClientData  clientData;
-    Tcl_Interp *interp;
-    int         objc;
-    Tcl_Obj   *CONST objv[];
+static int 
+TclX_ForkObjCmd (ClientData clientData,
+                 Tcl_Interp *interp,
+                 int objc,
+                 Tcl_Obj *const objv[])
 {
     if (objc != 1)
 	return TclX_WrongArgs (interp, objv [0], "");
@@ -72,12 +71,11 @@ TclX_ForkObjCmd (clientData, interp, objc, objv)
  *     execl ?-argv0 ? prog ?argList?
  *-----------------------------------------------------------------------------
  */
-static int
-TclX_ExeclObjCmd (clientData, interp, objc, objv)
-    ClientData  clientData;
-    Tcl_Interp *interp;
-    int         objc;
-    Tcl_Obj   *CONST objv[];
+static int 
+TclX_ExeclObjCmd (ClientData clientData,
+                  Tcl_Interp *interp,
+                  int objc,
+                  Tcl_Obj *const objv[])
 {
 #define STATIC_ARG_SIZE   12
     char  *staticArgv [STATIC_ARG_SIZE];
@@ -161,12 +159,11 @@ TclX_ExeclObjCmd (clientData, interp, objc, objv)
  *     wait ?-nohang? ?-untraced? ?-pgroup? ?pid?
  *-----------------------------------------------------------------------------
  */
-static int
-TclX_WaitObjCmd (clientData, interp, objc, objv)
-    ClientData  clientData;
-    Tcl_Interp *interp;
-    int         objc;
-    Tcl_Obj   *CONST objv[];
+static int 
+TclX_WaitObjCmd (ClientData clientData,
+                 Tcl_Interp *interp,
+                 int objc,
+                 Tcl_Obj *const objv[])
 {
     int idx, options = 0, pgroup = FALSE;
     char *argStr;
@@ -240,6 +237,7 @@ TclX_WaitObjCmd (clientData, interp, objc, objv)
     returnedPid = (pid_t) TCLX_WAITPID (pid, (int *) (&status), options);
 
     if (returnedPid < 0) {
+        Tcl_SetErrno(errno);
         TclX_AppendObjResult (interp, "wait for process failed: ",
                               Tcl_PosixError (interp), (char *) NULL);
         return TCL_ERROR;
@@ -291,8 +289,7 @@ TclX_WaitObjCmd (clientData, interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 void
-TclX_ProcessInit (interp)
-    Tcl_Interp *interp;
+TclX_ProcessInit (Tcl_Interp *interp)
 {
     Tcl_CreateObjCommand (interp,
                           "execl",
@@ -315,3 +312,5 @@ TclX_ProcessInit (interp)
                           (ClientData) NULL,
                           (Tcl_CmdDeleteProc*) NULL, 0);
 }
+
+/* vim: set ts=4 sw=4 sts=4 et : */

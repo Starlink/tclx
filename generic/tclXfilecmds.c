@@ -12,7 +12,7 @@
  * software for any purpose.  It is provided "as is" without express or
  * implied warranty.
  *-----------------------------------------------------------------------------
- * $Id: tclXfilecmds.c,v 1.2 2002/09/26 00:19:18 hobbs Exp $
+ * $Id: tclXfilecmds.c,v 1.1 2001/10/24 23:31:48 hobbs Exp $
  *-----------------------------------------------------------------------------
  */
 
@@ -24,34 +24,34 @@ static char *FILE_ID_OPT = "-fileid";
  * Prototypes of internal functions.
  */
 static int
-TruncateByPath  _ANSI_ARGS_((Tcl_Interp  *interp,
-                             char        *filePath,
-                             off_t        newSize));
+TruncateByPath  (Tcl_Interp  *interp,
+                 char        *filePath,
+                 off_t        newSize);
 
 static int
-ReadDirCallback _ANSI_ARGS_((Tcl_Interp  *interp,
-                             char        *path,
-                             char        *fileName,
-                             int          caseSensitive,
-                             ClientData   clientData));
+ReadDirCallback (Tcl_Interp  *interp,
+                 char        *path,
+                 char        *fileName,
+                 int          caseSensitive,
+                 ClientData   clientData);
 
 static int 
-TclX_PipeObjCmd _ANSI_ARGS_((ClientData  clientData,
-                             Tcl_Interp *interp,
-                             int         objc,
-                             Tcl_Obj    *CONST objv[]));
+TclX_PipeObjCmd (ClientData  clientData,
+                 Tcl_Interp *interp,
+                 int         objc,
+                 Tcl_Obj    *const objv[]);
 
 static int
-TclX_FtruncateObjCmd _ANSI_ARGS_((ClientData  clientData, 
-                                  Tcl_Interp *interp, 
-                                  int         objc,
-                                  Tcl_Obj    *CONST objv[]));
+TclX_FtruncateObjCmd (ClientData  clientData, 
+                      Tcl_Interp *interp, 
+                      int         objc,
+                      Tcl_Obj    *const objv[]);
 
 static int
-TclX_ReaddirObjCmd _ANSI_ARGS_((ClientData clientData,
-                                Tcl_Interp *interp,
-                                int         objc,
-                                Tcl_Obj    *CONST objv[]));
+TclX_ReaddirObjCmd (ClientData clientData,
+                    Tcl_Interp *interp,
+                    int         objc,
+                    Tcl_Obj    *const objv[]);
 
 
 /*-----------------------------------------------------------------------------
@@ -63,15 +63,14 @@ TclX_ReaddirObjCmd _ANSI_ARGS_((ClientData clientData,
  *      Standard TCL result.
  *-----------------------------------------------------------------------------
  */
-static int
-TclX_PipeObjCmd (clientData, interp, objc, objv)
-     ClientData  clientData;
-     Tcl_Interp *interp;
-     int         objc;
-     Tcl_Obj    *CONST objv[];
+static int 
+TclX_PipeObjCmd (ClientData  clientData,
+                 Tcl_Interp *interp,
+                 int         objc,
+                 Tcl_Obj    *const objv[])
 {
     Tcl_Channel   channels [2];
-    CONST84 char *channelNames [2];
+    const char *channelNames [2];
 
     if (!((objc == 1) || (objc == 3)))
 	return TclX_WrongArgs (interp, objv [0], "?fileId_var_r fileId_var_w?");
@@ -119,10 +118,7 @@ TclX_PipeObjCmd (clientData, interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 static int
-TruncateByPath (interp, filePath, newSize)
-    Tcl_Interp  *interp;
-    char        *filePath;
-    off_t        newSize;
+TruncateByPath (Tcl_Interp *interp, char *filePath, off_t newSize)
 {
 #ifndef NO_TRUNCATE
     Tcl_DString  pathBuf;
@@ -161,11 +157,10 @@ TruncateByPath (interp, filePath, newSize)
  *-----------------------------------------------------------------------------
  */
 static int
-TclX_FtruncateObjCmd (clientData, interp, objc, objv)
-    ClientData   clientData;
-    Tcl_Interp  *interp;
-    int          objc;
-    Tcl_Obj     *CONST objv[];
+TclX_FtruncateObjCmd (ClientData clientData,
+                      Tcl_Interp *interp,
+                      int objc,
+                      Tcl_Obj *const objv[])
 {
     int           objIdx, fileIds;
     off_t         newSize;
@@ -224,12 +219,11 @@ TclX_FtruncateObjCmd (clientData, interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 static int
-ReadDirCallback (interp, path, fileName, caseSensitive, clientData)
-    Tcl_Interp  *interp;
-    char        *path;
-    char        *fileName;
-    int          caseSensitive;
-    ClientData   clientData;
+ReadDirCallback (Tcl_Interp *interp,
+                 char *path,
+                 char *fileName,
+                 int caseSensitive,
+                 ClientData clientData)
 {
     Tcl_Obj *fileListObj = (Tcl_Obj *) clientData;
     Tcl_Obj *fileNameObj;
@@ -250,11 +244,10 @@ ReadDirCallback (interp, path, fileName, caseSensitive, clientData)
  *-----------------------------------------------------------------------------
  */
 static int
-TclX_ReaddirObjCmd (clientData, interp, objc, objv)
-    ClientData  clientData;
-    Tcl_Interp *interp;
-    int         objc;
-    Tcl_Obj    *CONST objv[];
+TclX_ReaddirObjCmd (ClientData clientData,
+                    Tcl_Interp *interp,
+                    int objc,
+                    Tcl_Obj *const objv[])
 {
     Tcl_DString  pathBuf;
     char        *dirPath;
@@ -315,8 +308,7 @@ TclX_ReaddirObjCmd (clientData, interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 void
-TclX_FilecmdsInit (interp)
-    Tcl_Interp *interp;
+TclX_FilecmdsInit (Tcl_Interp *interp)
 {
     Tcl_CreateObjCommand (interp,
 			  "pipe",
@@ -337,3 +329,5 @@ TclX_FilecmdsInit (interp)
 			  (Tcl_CmdDeleteProc*) NULL);
 }
 
+
+/* vim: set ts=4 sw=4 sts=4 et : */

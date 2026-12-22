@@ -3,12 +3,12 @@ dnl	This file is an input file used by the GNU "autoconf" program to
 dnl	generate the file "configure", which is run during Tcl installation
 dnl	to configure the system for the local environment.
 #
-# RCS: @(#) $Id: configure.in,v 1.18 2012/11/07 18:39:12 andreas_kupries Exp $
+# RCS: @(#) $Id: configure.in,v 1.17 2006/01/26 00:30:54 hobbs Exp $
 
-AC_INIT([tclx], [8.4])
-FULL_VERSION="8.4.1"
+AC_INIT([tclx], [8.6])
+FULL_VERSION="8.6.3"
 
-TEA_INIT([3.5])
+TEA_INIT([3.9])
 
 AC_CONFIG_AUX_DIR(tclconfig)
 
@@ -38,13 +38,14 @@ TEA_PREFIX
 TEA_SETUP_COMPILER
 
 TEA_ADD_SOURCES([
-	tclXbsearch.c tclXchmod.c   tclXcmdloop.c  tclXdebug.c
+	tclXbsearch.c tclXchmod.c   tclXcmdloop.c  tclXcoalesce.c
+	tclXdebug.c
 	tclXdup.c     tclXfcntl.c   tclXfilecmds.c tclXfilescan.c
 	tclXflock.c   tclXfstat.c   tclXgeneral.c  tclXhandles.c
 	tclXinit.c    tclXkeylist.c tclXlib.c      tclXlist.c
 	tclXmath.c    tclXmsgcat.c  tclXprocess.c  tclXprofile.c
 	tclXselect.c  tclXsignal.c  tclXstring.c   tclXsocket.c
-	tclXutil.c    tclXoscmds.c  tclXlgets.c
+	tclXutil.c    tclXoscmds.c  tclXlgets.c    tclXchannelfd.c
 ])
 TEA_ADD_HEADERS([generic/tclExtend.h])
 TEA_ADD_INCLUDES([-I\"`${CYGPATH} ${srcdir}/generic`\"])
@@ -192,9 +193,11 @@ WIFEXITED(x);	/* Generates compiler error if WIFEXITED uses an int. */
     
     AC_MSG_CHECKING(checking to see what 'times' returns)
     AC_TRY_RUN([
+#include <stdlib.h>
 #include <sys/types.h>
 #include <sys/times.h>
-main() {
+#include <unistd.h>
+int main(void) {
     struct tms cpu;
     times(&cpu);
     sleep(2);
@@ -252,6 +255,7 @@ main() {
     
     AC_CHECK_FUNC(inet_aton, , [AC_DEFINE(NO_INET_ATON)])
     AC_CHECK_FUNC(gethostname, , [AC_DEFINE(NO_GETHOSTNAME)])
+    AC_CHECK_FUNCS([rresvport])
     
     #-------------------------------------------------------------------------
     # Check for additional libraries the Tcl/Tk does not check for.
@@ -267,7 +271,8 @@ main() {
     
     AC_CHECK_FUNC(catgets,
     	[AC_MSG_CHECKING([catclose return value])
-    	 AC_TRY_COMPILE([#include <nl_types.h>], [
+    	 AC_TRY_COMPILE([#include <stdlib.h>
+         #include <nl_types.h>], [
     	    if (catclose ((nl_catd) 0) == 0) exit (0);],
     	    AC_MSG_RESULT(ok), [
     	    AC_MSG_RESULT([broken catclose return type])

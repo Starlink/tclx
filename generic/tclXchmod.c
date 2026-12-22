@@ -12,7 +12,7 @@
  * software for any purpose.  It is provided "as is" without express or
  * implied warranty.
  *-----------------------------------------------------------------------------
- * $Id: tclXchmod.c,v 1.1 2001/10/24 23:31:48 hobbs Exp $
+ * $Id: tclXchmod.c,v 8.8 1999/03/31 06:37:43 markd Exp $
  *-----------------------------------------------------------------------------
  */
 
@@ -32,26 +32,26 @@ static char *FILE_ID_OPT = "-fileid";
  * Prototypes of internal functions.
  */
 static int
-ConvSymMode _ANSI_ARGS_((Tcl_Interp  *interp,
-                         char        *symMode,
-                         int          modeVal));
+ConvSymMode (Tcl_Interp  *interp,
+             char        *symMode,
+             int          modeVal);
 static int 
-TclX_ChmodObjCmd _ANSI_ARGS_((ClientData clientData, 
-                              Tcl_Interp *interp,
-                              int objc,
-                              Tcl_Obj *CONST objv[]));
+TclX_ChmodObjCmd (ClientData clientData, 
+                  Tcl_Interp *interp,
+                  int objc,
+                  Tcl_Obj *const objv[]);
 
 static int 
-TclX_ChownObjCmd _ANSI_ARGS_((ClientData clientData, 
-                              Tcl_Interp *interp,
-                              int objc,
-                              Tcl_Obj *CONST objv[]));
+TclX_ChownObjCmd (ClientData clientData, 
+                  Tcl_Interp *interp,
+                  int objc,
+                  Tcl_Obj *const objv[]);
 
 static int 
-TclX_ChgrpObjCmd _ANSI_ARGS_((ClientData clientData, 
-                              Tcl_Interp *interp,
-                              int objc,
-                              Tcl_Obj *CONST objv[]));
+TclX_ChgrpObjCmd (ClientData clientData, 
+                  Tcl_Interp *interp,
+                  int objc,
+                  Tcl_Obj *const objv[]);
 
 
 /*-----------------------------------------------------------------------------
@@ -69,10 +69,7 @@ TclX_ChgrpObjCmd _ANSI_ARGS_((ClientData clientData,
  *-----------------------------------------------------------------------------
  */
 static int
-ConvSymMode (interp, symMode, modeVal)
-    Tcl_Interp  *interp;
-    char        *symMode;
-    int          modeVal;
+ConvSymMode (Tcl_Interp *interp, char *symMode, int modeVal)
 {
     int  user, group, other;
     char operator, *scanPtr;
@@ -215,10 +212,7 @@ ConvSymMode (interp, symMode, modeVal)
  *-----------------------------------------------------------------------------
  */
 static int
-ChmodFileNameObj (interp, modeInfo, fileNameObj)
-    Tcl_Interp  *interp;
-    modeInfo_t   modeInfo;
-    Tcl_Obj     *fileNameObj;
+ChmodFileNameObj (Tcl_Interp *interp, modeInfo_t modeInfo, Tcl_Obj *fileNameObj)
 {
     char         *filePath;
     struct stat   fileStat;
@@ -273,10 +267,7 @@ ChmodFileNameObj (interp, modeInfo, fileNameObj)
  *-----------------------------------------------------------------------------
  */
 static int
-ChmodFileIdObj (interp, modeInfo, fileIdObj)
-    Tcl_Interp  *interp;
-    modeInfo_t   modeInfo;
-    Tcl_Obj     *fileIdObj;
+ChmodFileIdObj (Tcl_Interp *interp, modeInfo_t modeInfo, Tcl_Obj *fileIdObj)
 {
     Tcl_Channel channel;
     struct stat fileStat;
@@ -315,11 +306,7 @@ ChmodFileIdObj (interp, modeInfo, fileIdObj)
  *-----------------------------------------------------------------------------
  */
 static int
-TclX_ChmodObjCmd (clientData, interp, objc, objv)
-    ClientData   clientData;
-    Tcl_Interp  *interp;
-    int          objc;
-    Tcl_Obj    *CONST objv[];
+TclX_ChmodObjCmd (ClientData clientData, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
     int           objIdx, idx, fileObjc, fileIds, result;
     modeInfo_t    modeInfo;
@@ -384,11 +371,7 @@ TclX_ChmodObjCmd (clientData, interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 static int
-TclX_ChownObjCmd (clientData, interp, objc, objv)
-    ClientData   clientData;
-    Tcl_Interp  *interp;
-    int          objc;
-    Tcl_Obj      *CONST *objv;
+TclX_ChownObjCmd (ClientData clientData, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
     int        objIdx, ownerObjc, fileIds;
     Tcl_Obj  **ownerObjv = NULL;
@@ -472,11 +455,7 @@ TclX_ChownObjCmd (clientData, interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 static int
-TclX_ChgrpObjCmd (clientData, interp, objc, objv)
-    ClientData   clientData;
-    Tcl_Interp  *interp;
-    int          objc;
-    Tcl_Obj     *CONST objv[];
+TclX_ChgrpObjCmd (ClientData clientData, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
     int        objIdx, fileIds;
     char      *fileIdsSwitch, *groupString;
@@ -524,8 +503,7 @@ TclX_ChgrpObjCmd (clientData, interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 void
-TclX_ChmodInit (interp)
-    Tcl_Interp *interp;
+TclX_ChmodInit (Tcl_Interp *interp)
 {
     Tcl_CreateObjCommand (interp, 
 			  "chgrp",
@@ -545,3 +523,5 @@ TclX_ChmodInit (interp)
                           (ClientData) NULL,
 			  (Tcl_CmdDeleteProc*) NULL);
 }
+
+/* vim: set ts=4 sw=4 sts=4 et : */

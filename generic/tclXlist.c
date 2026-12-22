@@ -12,7 +12,7 @@
  * software for any purpose.  It is provided "as is" without express or
  * implied warranty.
  *-----------------------------------------------------------------------------
- * $Id: tclXlist.c,v 1.2 2005/11/17 23:56:21 hobbs Exp $
+ * $Id: tclXlist.c,v 1.1 2001/10/24 23:31:48 hobbs Exp $
  *-----------------------------------------------------------------------------
  */
 
@@ -23,46 +23,46 @@
 */
 
 static int
-TclX_LvarcatObjCmd _ANSI_ARGS_((ClientData   clientData,
-                                Tcl_Interp  *interp,
-                                int          objc,
-                                Tcl_Obj     *CONST objv[]));
+TclX_LvarcatObjCmd (ClientData   clientData,
+                    Tcl_Interp  *interp,
+                    int          objc,
+                    Tcl_Obj     *const objv[]);
 
 static int
-TclX_LvarpopObjCmd _ANSI_ARGS_((ClientData   clientData,
-                                Tcl_Interp  *interp,
-                                int          objc,
-                                Tcl_Obj    *CONST objv[]));
+TclX_LvarpopObjCmd (ClientData   clientData,
+                    Tcl_Interp  *interp,
+                    int          objc,
+                    Tcl_Obj    *const objv[]);
 
 static int
-TclX_LvarpushObjCmd _ANSI_ARGS_((ClientData   clientData,
-                                 Tcl_Interp  *interp,
-                                 int          objc,
-                                 Tcl_Obj    *CONST objv[]));
+TclX_LvarpushObjCmd (ClientData   clientData,
+                     Tcl_Interp  *interp,
+                     int          objc,
+                     Tcl_Obj    *const objv[]);
 
 static int
-TclX_LemptyObjCmd _ANSI_ARGS_((ClientData   clientData,
-                               Tcl_Interp  *interp,
-                               int          objc,
-                               Tcl_Obj    *CONST objv[]));
+TclX_LemptyObjCmd (ClientData   clientData,
+                   Tcl_Interp  *interp,
+                   int          objc,
+                   Tcl_Obj    *const objv[]);
 
 static int
-TclX_LassignObjCmd _ANSI_ARGS_((ClientData   clientData,
-                                Tcl_Interp  *interp,
-                                int          objc,
-                                Tcl_Obj    *CONST objv[]));
+TclX_LassignObjCmd (ClientData   clientData,
+                    Tcl_Interp  *interp,
+                    int          objc,
+                    Tcl_Obj    *const objv[]);
 
 static int
-TclX_LmatchObjCmd _ANSI_ARGS_((ClientData   clientData,
-                               Tcl_Interp  *interp,
-                               int          objc,
-                               Tcl_Obj    *CONST objv[]));
+TclX_LmatchObjCmd (ClientData   clientData,
+                   Tcl_Interp  *interp,
+                   int          objc,
+                   Tcl_Obj    *const objv[]);
 
 static int
-TclX_LcontainObjCmd _ANSI_ARGS_((ClientData   clientData,
-                                 Tcl_Interp  *interp,
-                                 int          objc,
-                                 Tcl_Obj    *CONST objv[]));
+TclX_LcontainObjCmd (ClientData   clientData,
+                     Tcl_Interp  *interp,
+                     int          objc,
+                     Tcl_Obj    *const objv[]);
 
 
 /*-----------------------------------------------------------------------------
@@ -72,11 +72,10 @@ TclX_LcontainObjCmd _ANSI_ARGS_((ClientData   clientData,
  *-----------------------------------------------------------------------------
  */
 static int
-TclX_LvarcatObjCmd (clientData, interp, objc, objv)
-    ClientData   clientData;
-    Tcl_Interp  *interp;
-    int          objc;
-    Tcl_Obj    *CONST objv[];
+TclX_LvarcatObjCmd (ClientData   clientData,
+                    Tcl_Interp  *interp,
+                    int          objc,
+                    Tcl_Obj     *const objv[])
 {
     Tcl_Obj *varObjPtr, *newObjPtr;
     int catObjc, idx, argIdx;
@@ -136,11 +135,10 @@ TclX_LvarcatObjCmd (clientData, interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 static int
-TclX_LvarpopObjCmd (clientData, interp, objc, objv)
-    ClientData   clientData;
-    Tcl_Interp  *interp;
-    int          objc;
-    Tcl_Obj    *CONST objv[];
+TclX_LvarpopObjCmd (ClientData   clientData,
+                    Tcl_Interp  *interp,
+                    int          objc,
+                    Tcl_Obj    *const objv[])
 {
     Tcl_Obj *listVarPtr, *newVarObj, *returnElemPtr = NULL;
     int listIdx, listLen;
@@ -232,11 +230,10 @@ TclX_LvarpopObjCmd (clientData, interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 static int
-TclX_LvarpushObjCmd (clientData, interp, objc, objv)
-    ClientData   clientData;
-    Tcl_Interp  *interp;
-    int          objc;
-    Tcl_Obj    *CONST objv[];
+TclX_LvarpushObjCmd (ClientData   clientData,
+                     Tcl_Interp  *interp,
+                     int          objc,
+                     Tcl_Obj    *const objv[])
 {
     Tcl_Obj *listVarPtr, *newVarObj;
     int listIdx, listLen;
@@ -304,11 +301,10 @@ TclX_LvarpushObjCmd (clientData, interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 static int
-TclX_LemptyObjCmd (clientData, interp, objc, objv)
-    ClientData   clientData;
-    Tcl_Interp  *interp;
-    int          objc;
-    Tcl_Obj    *CONST objv[];
+TclX_LemptyObjCmd (ClientData   clientData,
+                   Tcl_Interp  *interp,
+                   int          objc,
+                   Tcl_Obj    *const objv[])
 {
     int length;
 
@@ -344,11 +340,10 @@ TclX_LemptyObjCmd (clientData, interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 static int
-TclX_LassignObjCmd (clientData, interp, objc, objv)
-    ClientData   clientData;
-    Tcl_Interp  *interp;
-    int          objc;
-    Tcl_Obj    *CONST objv[];
+TclX_LassignObjCmd (ClientData   clientData,
+                    Tcl_Interp  *interp,
+                    int          objc,
+                    Tcl_Obj    *const objv[])
 {
     int listObjc, listIdx, idx, remaining;
     Tcl_Obj **listObjv, *elemPtr, *remainingObjPtr;
@@ -407,11 +402,10 @@ TclX_LassignObjCmd (clientData, interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 static int
-TclX_LmatchObjCmd (clientData, interp, objc, objv)
-    ClientData   clientData;
-    Tcl_Interp  *interp;
-    int          objc;
-    Tcl_Obj    *CONST objv[];
+TclX_LmatchObjCmd (ClientData   clientData,
+                   Tcl_Interp  *interp,
+                   int          objc,
+                   Tcl_Obj    *const objv[])
 {
 #define EXACT   0
 #define GLOB    1
@@ -505,11 +499,10 @@ TclX_LmatchObjCmd (clientData, interp, objc, objv)
  *----------------------------------------------------------------------
  */
 static int
-TclX_LcontainObjCmd (clientData, interp, objc, objv)
-    ClientData   clientData;
-    Tcl_Interp  *interp;
-    int          objc;
-    Tcl_Obj    *CONST objv[];
+TclX_LcontainObjCmd (ClientData   clientData,
+                     Tcl_Interp  *interp,
+                     int          objc,
+                     Tcl_Obj    *const objv[])
 {
     int listObjc, idx;
     Tcl_Obj **listObjv;
@@ -545,8 +538,7 @@ TclX_LcontainObjCmd (clientData, interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 void
-TclX_ListInit (interp)
-    Tcl_Interp *interp;
+TclX_ListInit (Tcl_Interp *interp)
 {
     Tcl_CreateObjCommand(interp, 
 			 "lvarcat", 
@@ -592,3 +584,5 @@ TclX_ListInit (interp)
 }
 
 
+
+/* vim: set ts=4 sw=4 sts=4 et : */

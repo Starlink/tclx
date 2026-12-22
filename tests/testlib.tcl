@@ -14,7 +14,7 @@
 # software for any purpose.  It is provided "as is" without express or
 # implied warranty.
 #------------------------------------------------------------------------------
-# $Id: testlib.tcl,v 1.4 2002/04/04 06:10:30 hobbs Exp $
+# $Id: testlib.tcl,v 1.3 2002/04/03 02:44:21 hobbs Exp $
 #------------------------------------------------------------------------------
 #
 

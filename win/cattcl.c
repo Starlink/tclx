@@ -12,7 +12,7 @@
  * software for any purpose.  It is provided "as is" without express or
  * implied warranty.
  *-----------------------------------------------------------------------------
- * $Id: cattcl.c,v 1.1 2001/10/24 23:31:50 hobbs Exp $
+ * $Id: cattcl.c,v 8.4 1999/03/31 06:37:54 markd Exp $
  *-----------------------------------------------------------------------------
  */
 
@@ -33,9 +33,8 @@
  *-----------------------------------------------------------------------------
  */
 void
-TclX_SplitWinCmdLine (argcPtr, argvPtr)
-    int    *argcPtr;
-    char ***argvPtr;
+TclX_SplitWinCmdLine (int    *argcPtr;
+                      char ***argvPtr;
 {
     char   *args = GetCommandLine ();
     char **argvlist, *p;
