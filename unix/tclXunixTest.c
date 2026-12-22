@@ -13,17 +13,17 @@
  * software for any purpose.  It is provided "as is" without express or
  * implied warranty.
  *-----------------------------------------------------------------------------
- * $Id: tclXunixTest.c,v 8.1 2001/10/24 23:31:50 hobbs Exp $
+ * $Id: tclXunixTest.c,v 8.4 1999/03/31 06:37:54 markd Exp $
  *-----------------------------------------------------------------------------
  */
 
 #include "tclExtdInt.h"
 
 extern int
-Tcltest_Init _ANSI_ARGS_((Tcl_Interp *interp));
+Tcltest_Init (Tcl_Interp *interp);
 
 extern int
-Tclxtest_Init _ANSI_ARGS_((Tcl_Interp *interp));
+Tclxtest_Init (Tcl_Interp *interp);
 
 /*
  * The following variable is a special hack that insures the tcl
@@ -40,9 +40,7 @@ int (*tclDummyMathPtr)() = matherr;
  *-----------------------------------------------------------------------------
  */
 int
-main (argc, argv)
-    int    argc;
-    char **argv;
+main (int argc, char **argv)
 {
     TclX_Main (argc, argv, Tcl_AppInit);
     return 0;			/* Needed only to prevent compiler warning. */
@@ -59,8 +57,7 @@ main (argc, argv)
  *-----------------------------------------------------------------------------
  */
 int
-Tcl_AppInit (interp)
-    Tcl_Interp *interp;
+Tcl_AppInit (Tcl_Interp *interp)
 {
     if (Tcl_Init (interp) == TCL_ERROR) {
         return TCL_ERROR;
@@ -85,4 +82,4 @@ Tcl_AppInit (interp)
     return TCL_OK;
 }
 
-
+/* vim: set ts=4 sw=4 sts=4 et : */

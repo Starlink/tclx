@@ -32,7 +32,7 @@
 # ON AN "AS IS" BASIS, AND THE UNIVERSITY OF CALIFORNIA HAS NO OBLIGATION TO
 # PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS.
 #------------------------------------------------------------------------------
-# $Id: tcllib.tcl,v 1.1 2001/10/24 23:31:48 hobbs Exp $
+# $Id: tcllib.tcl,v 8.3 1999/03/31 06:37:48 markd Exp $
 #------------------------------------------------------------------------------
 #
 

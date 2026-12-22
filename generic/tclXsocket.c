@@ -12,7 +12,7 @@ x * that the above copyright notice appear in all copies.  Karl Lehenbauer and
  * software for any purpose.  It is provided "as is" without express or
  * implied warranty.
  *-----------------------------------------------------------------------------
- * $Id: tclXsocket.c,v 1.2 2004/05/24 23:11:52 hobbs Exp $
+ * $Id: tclXsocket.c,v 1.1 2001/10/24 23:31:48 hobbs Exp $
  *-----------------------------------------------------------------------------
  */
 
@@ -22,19 +22,19 @@ x * that the above copyright notice appear in all copies.  Karl Lehenbauer and
  * Prototypes of internal functions.
  */
 static int
-ReturnGetHostError _ANSI_ARGS_((Tcl_Interp *interp,
-                                char       *host));
+ReturnGetHostError (Tcl_Interp *interp,
+                    char       *host);
 
 static struct hostent *
-InfoGetHost _ANSI_ARGS_((Tcl_Interp *interp,
-                         int         objc,
-                         Tcl_Obj   *CONST objv[]));
+InfoGetHost (Tcl_Interp *interp,
+             int         objc,
+             Tcl_Obj   *const objv[]);
 
 static int
-TclX_HostInfoObjCmd _ANSI_ARGS_((ClientData  clientData,
-                                Tcl_Interp *interp,
-                                int         objc,
-                                Tcl_Obj   *CONST objv[]));
+TclX_HostInfoObjCmd (ClientData  clientData,
+                    Tcl_Interp *interp,
+                    int         objc,
+                    Tcl_Obj   *const objv[]);
 
 
 /*-----------------------------------------------------------------------------
@@ -52,9 +52,7 @@ TclX_HostInfoObjCmd _ANSI_ARGS_((ClientData  clientData,
  *-----------------------------------------------------------------------------
  */
 static int
-ReturnGetHostError (interp, host)
-    Tcl_Interp *interp;
-    char       *host;
+ReturnGetHostError (Tcl_Interp *interp, char *host)
 {
     char  *errorMsg;
     char  *errorCode;
@@ -104,14 +102,11 @@ ReturnGetHostError (interp, host)
  *-----------------------------------------------------------------------------
  */
 Tcl_Obj *
-TclXGetHostInfo (interp, channel, remoteHost)
-    Tcl_Interp *interp;
-    Tcl_Channel channel;
-    int         remoteHost;
+TclXGetHostInfo (Tcl_Interp *interp, Tcl_Channel channel, int remoteHost)
 {
     struct sockaddr_in sockaddr;
     struct hostent *hostEntry;
-    CONST char *hostName;
+    const char *hostName;
     Tcl_Obj *listObjv [3];
 
     if (remoteHost) {
@@ -155,10 +150,7 @@ TclXGetHostInfo (interp, channel, remoteHost)
  *-----------------------------------------------------------------------------
  */
 static struct hostent *
-InfoGetHost (interp, objc, objv)
-    Tcl_Interp *interp;
-    int         objc;
-    Tcl_Obj   *CONST objv[];
+InfoGetHost (Tcl_Interp *interp, int objc, Tcl_Obj *const objv[])
 {
     struct hostent *hostEntry;
     struct in_addr address;
@@ -199,11 +191,10 @@ InfoGetHost (interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 static int
-TclX_HostInfoObjCmd (clientData, interp, objc, objv)
-    ClientData  clientData;
-    Tcl_Interp *interp;
-    int         objc;
-    Tcl_Obj   *CONST objv[];
+TclX_HostInfoObjCmd (ClientData  clientData,
+                    Tcl_Interp *interp,
+                    int         objc,
+                    Tcl_Obj   *const objv[])
 {
     struct hostent *hostEntry;
     struct in_addr  inAddr;
@@ -283,8 +274,7 @@ TclX_HostInfoObjCmd (clientData, interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 void
-TclX_SocketInit (interp)
-    Tcl_Interp *interp;
+TclX_SocketInit (Tcl_Interp *interp)
 {
     Tcl_CreateObjCommand (interp, 
 			  "host_info",
@@ -294,3 +284,5 @@ TclX_SocketInit (interp)
 
 }
 
+
+/* vim: set ts=4 sw=4 sts=4 et : */

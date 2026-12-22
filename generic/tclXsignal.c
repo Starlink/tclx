@@ -13,7 +13,7 @@
  * software for any purpose.  It is provided "as is" without express or
  * implied warranty.
  *-----------------------------------------------------------------------------
- * $Id: tclXsignal.c,v 1.3 2005/02/04 01:34:01 hobbs Exp $
+ * $Id: tclXsignal.c,v 1.2 2002/09/26 00:19:18 hobbs Exp $
  *-----------------------------------------------------------------------------
  */
 
@@ -52,7 +52,7 @@
  * Value returned by Tcl_SignalId when an invalid signal is passed in.
  * Pointer is used as a quick check of a valid signal number.
  */
-static CONST char *unknownSignalIdMsg;
+static const char *unknownSignalIdMsg;
 
 /*
  * Signal name table maps name to number.  Note, it is possible to have
@@ -177,7 +177,7 @@ static struct {
 #   define RETSIGTYPE void
 #endif
 
-typedef RETSIGTYPE (*signalProcPtr_t) _ANSI_ARGS_((int));
+typedef RETSIGTYPE (*signalProcPtr_t) (int);
 
 
 /*
@@ -236,104 +236,104 @@ static char *signalTrapCmds[MAXSIG];
 /*
  * Prototypes of internal functions.
  */
-static CONST84 char *
-GetSignalName _ANSI_ARGS_((int signalNum));
+static const char *
+GetSignalName (int signalNum);
 
 static int
-GetSignalState _ANSI_ARGS_((int              signalNum,
-                            signalProcPtr_t *sigProcPtr,
-                            int             *restart));
+GetSignalState (int              signalNum,
+                signalProcPtr_t *sigProcPtr,
+                int             *restart);
 
 static int
-SetSignalState _ANSI_ARGS_((int             signalNum,
-                            signalProcPtr_t sigFunc,
-                            int             restart));
+SetSignalState (int             signalNum,
+                signalProcPtr_t sigFunc,
+                int             restart);
 
 static int
-BlockSignals _ANSI_ARGS_((Tcl_Interp    *interp,
-                          int            action,
-                          unsigned char  signals [MAXSIG]));
+BlockSignals (Tcl_Interp    *interp,
+              int            action,
+              unsigned char  signals [MAXSIG]);
 
 static Tcl_Obj *
-SignalBlocked _ANSI_ARGS_((int signalNum));
+SignalBlocked (int signalNum);
 
 static int
-SigNameToNum _ANSI_ARGS_((Tcl_Interp *interp,
-                          char       *sigName,
-                          int        *sigNumPtr));
+SigNameToNum (Tcl_Interp *interp,
+              char       *sigName,
+              int        *sigNumPtr);
 
 static int
-ParseSignalSpec _ANSI_ARGS_((Tcl_Interp *interp,
-                             char       *signalStr,
-                             int         allowZero));
+ParseSignalSpec (Tcl_Interp *interp,
+                 char       *signalStr,
+                 int         allowZero);
 
 static RETSIGTYPE
-SignalTrap _ANSI_ARGS_((int signalNum));
+SignalTrap (int signalNum);
 
 static int
-FormatTrapCode  _ANSI_ARGS_((Tcl_Interp  *interp,
-                             int          signalNum,
-                             Tcl_DString *command));
+FormatTrapCode  (Tcl_Interp  *interp,
+                 int          signalNum,
+                 Tcl_DString *command);
 
 static int
-EvalTrapCode _ANSI_ARGS_((Tcl_Interp *interp,
-                          int         signalNum));
+EvalTrapCode (Tcl_Interp *interp,
+              int         signalNum);
 
 static int
-ProcessASignal _ANSI_ARGS_((Tcl_Interp *interp,
-                            int         background,
-                            int         signalNum));
+ProcessASignal (Tcl_Interp *interp,
+                int         background,
+                int         signalNum);
 
 static int
-ProcessSignals _ANSI_ARGS_((ClientData  clientData,
-                            Tcl_Interp *interp,
-                            int         cmdResultCode));
+ProcessSignals (ClientData  clientData,
+                Tcl_Interp *interp,
+                int         cmdResultCode);
 
 static int
-ParseSignalList _ANSI_ARGS_((Tcl_Interp    *interp,
-                             Tcl_Obj       *signalListObjPtr,
-                             unsigned char  signals [MAXSIG]));
+ParseSignalList (Tcl_Interp    *interp,
+                 Tcl_Obj       *signalListObjPtr,
+                 unsigned char  signals [MAXSIG]);
 
 static int
-SetSignalActions _ANSI_ARGS_((Tcl_Interp      *interp,
-                              unsigned char    signals [MAXSIG],
-                              signalProcPtr_t  actionFunc,
-                              int              restart,
-                              char            *command));
+SetSignalActions (Tcl_Interp      *interp,
+                  unsigned char    signals [MAXSIG],
+                  signalProcPtr_t  actionFunc,
+                  int              restart,
+                  char            *command);
 
 static int
-FormatSignalListEntry _ANSI_ARGS_((Tcl_Interp *interp,
-                                   int         signalNum,
-                                   Tcl_Obj    *sigStatesObjPtr));
+FormatSignalListEntry (Tcl_Interp *interp,
+                       int         signalNum,
+                       Tcl_Obj    *sigStatesObjPtr);
 
 static int
-ProcessSignalListEntry _ANSI_ARGS_((Tcl_Interp *interp,
-                                    char       *signalName,
-                                    Tcl_Obj    *stateObjPtr));
+ProcessSignalListEntry (Tcl_Interp *interp,
+                        char       *signalName,
+                        Tcl_Obj    *stateObjPtr);
 
 static int
-GetSignalStates _ANSI_ARGS_((Tcl_Interp    *interp,
-                             unsigned char  signals [MAXSIG]));
+GetSignalStates (Tcl_Interp    *interp,
+                 unsigned char  signals [MAXSIG]);
 
 static int
-SetSignalStates _ANSI_ARGS_((Tcl_Interp *interp,
-                             Tcl_Obj    *sigStatesObjPtr));
+SetSignalStates (Tcl_Interp *interp,
+                 Tcl_Obj    *sigStatesObjPtr);
 
 static void
-SignalCmdCleanUp _ANSI_ARGS_((ClientData  clientData,
-                              Tcl_Interp *interp));
+SignalCmdCleanUp (ClientData  clientData,
+                  Tcl_Interp *interp);
 
 static int
-TclX_SignalObjCmd _ANSI_ARGS_((ClientData   clientData,
-                               Tcl_Interp  *interp,
-                               int          objc,
-                               Tcl_Obj     *CONST objv[]));
+TclX_SignalObjCmd (ClientData   clientData,
+                   Tcl_Interp  *interp,
+                   int          objc,
+                   Tcl_Obj     *const objv[]);
 
 static int
-TclX_KillObjCmd _ANSI_ARGS_((ClientData   clientData,
-                             Tcl_Interp  *interp,
-                             int          objc,
-                             Tcl_Obj     *CONST objv[]));
+TclX_KillObjCmd (ClientData   clientData,
+                 Tcl_Interp  *interp,
+                 int          objc,
+                 Tcl_Obj     *const objv[]);
 
 
 /*-----------------------------------------------------------------------------
@@ -345,9 +345,8 @@ TclX_KillObjCmd _ANSI_ARGS_((ClientData   clientData,
  *   Static signal name.
  *-----------------------------------------------------------------------------
  */
-static CONST84 char *
-GetSignalName (signalNum)
-    int signalNum;
+static const char *
+GetSignalName (int signalNum)
 {
 #ifdef SIGCHLD
     /*
@@ -372,10 +371,7 @@ GetSignalName (signalNum)
  *-----------------------------------------------------------------------------
  */
 static int
-GetSignalState (signalNum, sigProcPtr, restart)
-    int              signalNum;
-    signalProcPtr_t *sigProcPtr;
-    int             *restart;
+GetSignalState (int signalNum, signalProcPtr_t *sigProcPtr, int *restart)
 {
 #ifndef NO_SIGACTION
     struct sigaction currentState;
@@ -421,10 +417,7 @@ GetSignalState (signalNum, sigProcPtr, restart)
  *-----------------------------------------------------------------------------
  */
 static int
-SetSignalState (signalNum, sigFunc, restart)
-    int             signalNum;
-    signalProcPtr_t sigFunc;
-    int             restart;
+SetSignalState (int signalNum, signalProcPtr_t sigFunc, int restart)
 {
 #ifndef NO_SIGACTION
     struct sigaction newState;
@@ -470,10 +463,7 @@ SetSignalState (signalNum, sigFunc, restart)
  *-----------------------------------------------------------------------------
  */
 static int
-BlockSignals (interp, action, signals)
-    Tcl_Interp    *interp;
-    int            action;
-    unsigned char  signals [];
+BlockSignals (Tcl_Interp *interp, int action, unsigned char signals[MAXSIG])
 {
 #ifndef NO_SIGACTION
     int      signalNum;
@@ -495,7 +485,7 @@ BlockSignals (interp, action, signals)
 #else
     TclX_AppendObjResult (interp,
                           "Posix signals are not available on this system, ",
-                          "can not block signals");
+                          "can not block signals", (char *) NULL);
     return TCL_ERROR;
 #endif
 }
@@ -514,8 +504,7 @@ BlockSignals (interp, action, signals)
  *-----------------------------------------------------------------------------
  */
 static Tcl_Obj *
-SignalBlocked (signalNum)
-    int signalNum;
+SignalBlocked (int signalNum)
 {
 #ifndef NO_SIGACTION
     sigset_t sigBlockSet;
@@ -544,10 +533,7 @@ SignalBlocked (signalNum)
  *-----------------------------------------------------------------------------
  */
 static int
-SigNameToNum (interp, sigName, sigNumPtr)
-    Tcl_Interp *interp;
-    char       *sigName;
-    int        *sigNumPtr;
+SigNameToNum (Tcl_Interp *interp, char *sigName, int *sigNumPtr)
 {
     char  sigNameUp [SIG_NAME_MAX+1];  /* Upshifted signal name */
     char *sigNamePtr; 
@@ -593,10 +579,7 @@ SigNameToNum (interp, sigName, sigNumPtr)
  *-----------------------------------------------------------------------------
  */
 static int
-ParseSignalSpec (interp, signalStr, allowZero)
-    Tcl_Interp *interp;
-    char       *signalStr;
-    int         allowZero;
+ParseSignalSpec (Tcl_Interp *interp, char *signalStr, int allowZero)
 {
     int  signalNum;
 
@@ -626,8 +609,7 @@ ParseSignalSpec (interp, signalStr, allowZero)
  *-----------------------------------------------------------------------------
  */
 static RETSIGTYPE
-SignalTrap (signalNum)
-    int signalNum;
+SignalTrap (int signalNum)
 {
     if (asyncHandler == NULL)
 	return;
@@ -670,10 +652,7 @@ SignalTrap (signalNum)
  *-----------------------------------------------------------------------------
  */
 static int
-FormatTrapCode (interp, signalNum, command)
-    Tcl_Interp  *interp;
-    int          signalNum;
-    Tcl_DString *command;
+FormatTrapCode (Tcl_Interp *interp, int signalNum, Tcl_DString *command)
 {
     char *copyPtr, *scanPtr;
 
@@ -738,9 +717,7 @@ FormatTrapCode (interp, signalNum, command)
  *-----------------------------------------------------------------------------
  */
 static int
-EvalTrapCode (interp, signalNum)
-    Tcl_Interp *interp;
-    int         signalNum;
+EvalTrapCode (Tcl_Interp *interp, int signalNum)
 {
     int          result;
     Tcl_DString  command;
@@ -793,10 +770,7 @@ EvalTrapCode (interp, signalNum)
  *-----------------------------------------------------------------------------
  */
 static int
-ProcessASignal (interp, background, signalNum)
-    Tcl_Interp *interp;
-    int         background;
-    int         signalNum;
+ProcessASignal (Tcl_Interp *interp, int background, int signalNum)
 {
     int result = TCL_OK;
 
@@ -805,7 +779,7 @@ ProcessASignal (interp, background, signalNum)
      * If evaluating code, call it for each time the signal occured.
      */
     if (signalTrapCmds [signalNum] == NULL) {
-        CONST84 char *signalName = GetSignalName (signalNum);
+        const char *signalName = GetSignalName (signalNum);
 
         signalsReceived [signalNum] = 0;
         Tcl_SetErrorCode (interp, "POSIX", "SIG", signalName, (char*) NULL);
@@ -866,10 +840,7 @@ ProcessASignal (interp, background, signalNum)
  *-----------------------------------------------------------------------------
  */
 static int
-ProcessSignals (clientData, interp, cmdResultCode)
-    ClientData  clientData;
-    Tcl_Interp *interp;
-    int         cmdResultCode;
+ProcessSignals (ClientData clientData, Tcl_Interp *interp, int cmdResultCode)
 {
     Tcl_Interp *sigInterp;
     Tcl_Obj    *errStateObjPtr;
@@ -953,14 +924,13 @@ ProcessSignals (clientData, interp, cmdResultCode)
  *-----------------------------------------------------------------------------
  */
 static int
-ParseSignalList (interp, signalListObjPtr, signals)
-    Tcl_Interp    *interp;
-    Tcl_Obj       *signalListObjPtr;
-    unsigned char  signals [MAXSIG];
+ParseSignalList (Tcl_Interp    *interp,
+                 Tcl_Obj       *signalListObjPtr,
+                 unsigned char  signals [MAXSIG])
 {
     Tcl_Obj **signalObjv;
     char     *signalStr;
-    int       signalObjc, signalNum, idx, cnt;
+    int       signalObjc, signalNum, idx;
 
     if (Tcl_ListObjGetElements (interp, signalListObjPtr,
                                 &signalObjc, &signalObjv) != TCL_OK)
@@ -982,7 +952,6 @@ ParseSignalList (interp, signalListObjPtr, signals)
     if (STREQU (signalStr, "*")) {
         if (signalObjc != 1)
             goto wildMustBeAlone;
-        cnt = 0;
         for (idx = 0; sigNameTable [idx].name != NULL; idx++) {
             signalNum = sigNameTable [idx].num;
 #ifdef SIGKILL
@@ -1038,12 +1007,11 @@ ParseSignalList (interp, signalListObjPtr, signals)
  *-----------------------------------------------------------------------------
  */
 static int
-SetSignalActions (interp, signals, actionFunc, restart, command)
-    Tcl_Interp      *interp;
-    unsigned char    signals [MAXSIG];
-    signalProcPtr_t  actionFunc;
-    int              restart;
-    char            *command;
+SetSignalActions (Tcl_Interp      *interp,
+                  unsigned char    signals [MAXSIG],
+                  signalProcPtr_t  actionFunc,
+                  int              restart,
+                  char            *command)
 {
     int signalNum;
 
@@ -1083,10 +1051,9 @@ SetSignalActions (interp, signals, actionFunc, restart, command)
  *-----------------------------------------------------------------------------
  */
 static int
-FormatSignalListEntry (interp, signalNum, sigStatesObjPtr)
-    Tcl_Interp *interp;
-    int         signalNum;
-    Tcl_Obj    *sigStatesObjPtr;
+FormatSignalListEntry (Tcl_Interp *interp,
+                       int         signalNum,
+                       Tcl_Obj    *sigStatesObjPtr)
 {
     Tcl_Obj *stateObjv [4], *stateObjPtr;
     signalProcPtr_t  actionFunc;
@@ -1162,10 +1129,9 @@ FormatSignalListEntry (interp, signalNum, sigStatesObjPtr)
  *-----------------------------------------------------------------------------
  */
 static int
-ProcessSignalListEntry (interp, signalName, stateObjPtr)
-    Tcl_Interp *interp;
-    char       *signalName;
-    Tcl_Obj    *stateObjPtr;
+ProcessSignalListEntry (Tcl_Interp *interp,
+                        char       *signalName,
+                        Tcl_Obj    *stateObjPtr)
 {
     Tcl_Obj **stateObjv;
     int stateObjc;
@@ -1274,9 +1240,8 @@ ProcessSignalListEntry (interp, signalName, stateObjPtr)
  *-----------------------------------------------------------------------------
  */
 static int
-GetSignalStates (interp, signals)
-    Tcl_Interp    *interp;
-    unsigned char  signals [MAXSIG];
+GetSignalStates (Tcl_Interp    *interp,
+                 unsigned char  signals [MAXSIG])
 {
     int signalNum;
     Tcl_Obj *sigStatesObjPtr;
@@ -1312,9 +1277,7 @@ GetSignalStates (interp, signals)
  *-----------------------------------------------------------------------------
  */
 static int
-SetSignalStates (interp, sigStatesObjPtr)
-    Tcl_Interp *interp;
-    Tcl_Obj    *sigStatesObjPtr;
+SetSignalStates (Tcl_Interp *interp, Tcl_Obj *sigStatesObjPtr)
 {
     Tcl_Obj *keysListObj, **keysObjv, *stateObjPtr;
     int keysObjc, idx;
@@ -1345,11 +1308,10 @@ SetSignalStates (interp, sigStatesObjPtr)
  *-----------------------------------------------------------------------------
  */
 static int
-TclX_SignalObjCmd (clientData, interp, objc, objv)
-    ClientData   clientData;
-    Tcl_Interp  *interp;
-    int          objc;
-    Tcl_Obj     *CONST objv[];
+TclX_SignalObjCmd (ClientData   clientData,
+                   Tcl_Interp  *interp,
+                   int          objc,
+                   Tcl_Obj     *const objv[])
 {
     unsigned char signals [MAXSIG];
     char *argStr, *actionStr;
@@ -1366,7 +1328,7 @@ TclX_SignalObjCmd (clientData, interp, objc, objv)
             restart = TRUE;
         } else {
             TclX_AppendObjResult(interp, "invalid option \"", argStr,
-                                 "\", expected -restart", NULL);
+                                 "\", expected -restart", (char *) NULL);
             return TCL_ERROR;
         }
         firstArg++;
@@ -1380,7 +1342,7 @@ TclX_SignalObjCmd (clientData, interp, objc, objv)
 #ifdef NO_SIG_RESTART
     if (restart) {
         TclX_AppendObjResult(interp, "restarting of system calls from signals is not available on this system",
-                             NULL);
+                             (char *) NULL);
         return TCL_ERROR;
     }
 #endif
@@ -1486,11 +1448,10 @@ TclX_SignalObjCmd (clientData, interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 static int
-TclX_KillObjCmd (clientData, interp, objc, objv)
-    ClientData   clientData;
-    Tcl_Interp  *interp;
-    int          objc;
-    Tcl_Obj     *CONST objv[];
+TclX_KillObjCmd (ClientData   clientData,
+                 Tcl_Interp  *interp,
+                 int          objc,
+                 Tcl_Obj     *const objv[])
 {
     int    signalNum, nextArg, idx, procId, procObjc;
     int    pgroup = FALSE;
@@ -1570,9 +1531,7 @@ TclX_KillObjCmd (clientData, interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 static void
-SignalCmdCleanUp (clientData, interp)
-    ClientData  clientData;
-    Tcl_Interp *interp;
+SignalCmdCleanUp (ClientData clientData, Tcl_Interp *interp)
 {
     int  idx;
 
@@ -1613,7 +1572,7 @@ SignalCmdCleanUp (clientData, interp)
  *-----------------------------------------------------------------------------
  */
 void
-TclX_SetupSigInt ()
+TclX_SetupSigInt (void)
 {
     signalProcPtr_t  actionFunc;
     int restart;
@@ -1636,9 +1595,8 @@ TclX_SetupSigInt ()
  *-----------------------------------------------------------------------------
  */
 void
-TclX_SetAppSignalErrorHandler (errorFunc, clientData)
-    TclX_AppSignalErrorHandler errorFunc;
-    ClientData                 clientData;
+TclX_SetAppSignalErrorHandler (TclX_AppSignalErrorHandler errorFunc,
+                               ClientData                 clientData)
 {
     appSigErrorHandler = errorFunc;
     appSigErrorClientData = clientData;
@@ -1650,8 +1608,7 @@ TclX_SetAppSignalErrorHandler (errorFunc, clientData)
  *-----------------------------------------------------------------------------
  */
 void
-TclX_SignalInit (interp)
-    Tcl_Interp *interp;
+TclX_SignalInit (Tcl_Interp *interp)
 {
     int		idx;
 
@@ -1700,3 +1657,5 @@ TclX_SignalInit (interp)
 }
 
 
+
+/* vim: set ts=4 sw=4 sts=4 et : */

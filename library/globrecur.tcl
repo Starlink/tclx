@@ -12,7 +12,7 @@
 # software for any purpose.  It is provided "as is" without express or
 # implied warranty.
 #------------------------------------------------------------------------------
-# $Id: globrecur.tcl,v 1.1 2001/10/24 23:31:48 hobbs Exp $
+# $Id: globrecur.tcl,v 8.3 1999/03/31 06:37:48 markd Exp $
 #------------------------------------------------------------------------------
 #
 
@@ -76,7 +76,7 @@ proc for_recursive_glob {var dirlist globlist cmd {depth 1}} {
             return -code $code $result
         }
 
-        foreach file [readdir $dir] {
+        foreach file [lsort [readdir $dir]] {
             set file [file join $dir $file]
             if [file isdirectory $file] {
                 set fileTail [file tail $file]

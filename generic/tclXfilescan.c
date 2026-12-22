@@ -13,7 +13,7 @@
  * software for any purpose.  It is provided "as is" without express or
  * implied warranty.
  *-----------------------------------------------------------------------------
- * $Id: tclXfilescan.c,v 1.4 2005/04/26 20:01:33 hobbs Exp $
+ * $Id: tclXfilescan.c,v 1.3 2004/11/23 21:33:50 hobbs Exp $
  *-----------------------------------------------------------------------------
  */
 
@@ -62,68 +62,68 @@ typedef struct {
  * Prototypes of internal functions.
  */
 static void
-CleanUpContext _ANSI_ARGS_((void_pt         scanTablePtr,
-                            scanContext_t  *contextPtr));
+CleanUpContext (void_pt         scanTablePtr,
+                scanContext_t  *contextPtr);
 
 static int
-ScanContextCreate _ANSI_ARGS_((Tcl_Interp  *interp,
-                               void_pt      scanTablePtr));
+ScanContextCreate (Tcl_Interp  *interp,
+                   void_pt      scanTablePtr);
 
 static int
-ScanContextDelete _ANSI_ARGS_((Tcl_Interp  *interp,
-                               void_pt      scanTablePtr,
-                               Tcl_Obj     *contextHandleObj));
+ScanContextDelete (Tcl_Interp  *interp,
+                   void_pt      scanTablePtr,
+                   Tcl_Obj     *contextHandleObj);
 
 static int
-ScanContextCopyFile _ANSI_ARGS_((Tcl_Interp  *interp,
-                                 void_pt      scanTablePtr,
-                                 Tcl_Obj     *contextHandleObj,
-                                 Tcl_Obj     *fileHandleObj));
+ScanContextCopyFile (Tcl_Interp  *interp,
+                     void_pt      scanTablePtr,
+                     Tcl_Obj     *contextHandleObj,
+                     Tcl_Obj     *fileHandleObj);
 
 static int
-TclX_ScancontextObjCmd _ANSI_ARGS_((ClientData  clientData,
-                                    Tcl_Interp *interp,
-                                    int         objc,
-                                    Tcl_Obj    *CONST objv[]));
+TclX_ScancontextObjCmd (ClientData  clientData,
+                        Tcl_Interp *interp,
+                        int         objc,
+                        Tcl_Obj    *const objv[]);
 
 static int
-TclX_ScanmatchObjCmd _ANSI_ARGS_((ClientData  clientData,
-                                  Tcl_Interp *interp,
-                                  int         objc,
-                                  Tcl_Obj    *CONST objv[]));
+TclX_ScanmatchObjCmd (ClientData  clientData,
+                      Tcl_Interp *interp,
+                      int         objc,
+                      Tcl_Obj    *const objv[]);
 
 static void
-CopyFileCloseHandler _ANSI_ARGS_((ClientData clientData));
+CopyFileCloseHandler (ClientData clientData);
 
 static int
-SetCopyFileObj _ANSI_ARGS_((Tcl_Interp    *interp,
-                            scanContext_t *contextPtr,
-                            Tcl_Obj       *fileHandleObj));
+SetCopyFileObj (Tcl_Interp    *interp,
+                scanContext_t *contextPtr,
+                Tcl_Obj       *fileHandleObj);
 
 static void
-ClearCopyFile _ANSI_ARGS_((scanContext_t *contextPtr));
+ClearCopyFile (scanContext_t *contextPtr);
 
 static int
-SetMatchInfoVar _ANSI_ARGS_((Tcl_Interp *interp,
-                             scanData_t *scanData));
+SetMatchInfoVar (Tcl_Interp *interp,
+                 scanData_t *scanData);
 
 static int
-ScanFile _ANSI_ARGS_((Tcl_Interp    *interp,
-                      scanContext_t *contextPtr,
-                      Tcl_Channel    channel));
+ScanFile (Tcl_Interp    *interp,
+          scanContext_t *contextPtr,
+          Tcl_Channel    channel);
 
 static void
-ScanFileCloseHandler _ANSI_ARGS_((ClientData clientData));
+ScanFileCloseHandler (ClientData clientData);
 
 static int
-TclX_ScanfileObjCmd _ANSI_ARGS_((ClientData  clientData,
-                                 Tcl_Interp *interp,
-                                 int         objc,
-                                 Tcl_Obj    *CONST objv[]));
+TclX_ScanfileObjCmd (ClientData  clientData,
+                     Tcl_Interp *interp,
+                     int         objc,
+                     Tcl_Obj    *const objv[]);
 
 static void
-FileScanCleanUp _ANSI_ARGS_((ClientData  clientData,
-                             Tcl_Interp *interp));
+FileScanCleanUp (ClientData  clientData,
+                 Tcl_Interp *interp);
 
 
 /*-----------------------------------------------------------------------------
@@ -134,9 +134,7 @@ FileScanCleanUp _ANSI_ARGS_((ClientData  clientData,
  *-----------------------------------------------------------------------------
  */
 static void
-CleanUpContext (scanTablePtr, contextPtr)
-    void_pt        scanTablePtr;
-    scanContext_t *contextPtr;
+CleanUpContext (void_pt scanTablePtr, scanContext_t *contextPtr)
 {
     matchDef_t  *matchPtr, *oldMatchPtr;
 
@@ -163,9 +161,7 @@ CleanUpContext (scanTablePtr, contextPtr)
  *-----------------------------------------------------------------------------
  */
 static int
-ScanContextCreate (interp, scanTablePtr)
-    Tcl_Interp  *interp;
-    void_pt      scanTablePtr;
+ScanContextCreate (Tcl_Interp *interp, void_pt scanTablePtr)
 {
     scanContext_t *contextPtr, **tableEntryPtr;
 
@@ -193,10 +189,9 @@ ScanContextCreate (interp, scanTablePtr)
  *-----------------------------------------------------------------------------
  */
 static int
-ScanContextDelete (interp, scanTablePtr, contextHandleObj)
-    Tcl_Interp  *interp;
-    void_pt      scanTablePtr;
-    Tcl_Obj     *contextHandleObj;
+ScanContextDelete (Tcl_Interp *interp,
+                   void_pt scanTablePtr,
+                   Tcl_Obj *contextHandleObj)
 {
     scanContext_t **tableEntryPtr;
     char           *contextHandle;
@@ -223,8 +218,7 @@ ScanContextDelete (interp, scanTablePtr, contextHandleObj)
  *-----------------------------------------------------------------------------
  */
 static void
-CopyFileCloseHandler (clientData)
-    ClientData clientData;
+CopyFileCloseHandler (ClientData clientData)
 {
     ((scanContext_t *) clientData)->copyFileChannel = NULL;
 }
@@ -241,10 +235,9 @@ CopyFileCloseHandler (clientData)
  *-----------------------------------------------------------------------------
  */
 static int
-SetCopyFileObj (interp, contextPtr, fileHandleObj)
-    Tcl_Interp    *interp;
-    scanContext_t *contextPtr;
-    Tcl_Obj       *fileHandleObj;
+SetCopyFileObj (Tcl_Interp *interp,
+                scanContext_t *contextPtr,
+                Tcl_Obj *fileHandleObj)
 {
     Tcl_Channel copyFileChannel;
 
@@ -276,8 +269,7 @@ SetCopyFileObj (interp, contextPtr, fileHandleObj)
  *-----------------------------------------------------------------------------
  */
 static void
-ClearCopyFile (contextPtr)
-    scanContext_t *contextPtr;
+ClearCopyFile (scanContext_t *contextPtr)
 {
     if (contextPtr->copyFileChannel != NULL) {
         Tcl_DeleteCloseHandler (contextPtr->copyFileChannel,
@@ -296,11 +288,10 @@ ClearCopyFile (contextPtr)
  *-----------------------------------------------------------------------------
  */
 static int
-ScanContextCopyFile (interp, scanTablePtr, contextHandleObj, fileHandleObj)
-    Tcl_Interp  *interp;
-    void_pt      scanTablePtr;
-    Tcl_Obj     *contextHandleObj;
-    Tcl_Obj     *fileHandleObj;
+ScanContextCopyFile (Tcl_Interp *interp,
+                     void_pt scanTablePtr,
+                     Tcl_Obj *contextHandleObj,
+                     Tcl_Obj *fileHandleObj)
 {
     scanContext_t *contextPtr, **tableEntryPtr;
     char         *contextHandle;
@@ -337,19 +328,16 @@ ScanContextCopyFile (interp, scanTablePtr, contextHandleObj, fileHandleObj)
  *-----------------------------------------------------------------------------
  */
 static int
-TclX_ScancontextObjCmd (clientData, interp, objc, objv)
-    ClientData  clientData;
-    Tcl_Interp *interp;
-    int         objc;
-    Tcl_Obj    *CONST objv[];
+TclX_ScancontextObjCmd (ClientData clientData,
+                        Tcl_Interp *interp,
+                        int objc,
+                        Tcl_Obj *const objv[])
 {
-    char *command;
     char *subCommand;
 
     if (objc < 2)
 	return TclX_WrongArgs (interp, objv [0], "option ...");
 
-    command = Tcl_GetStringFromObj (objv [0], NULL);
     subCommand = Tcl_GetStringFromObj (objv [1], NULL);
 
     /*
@@ -403,11 +391,9 @@ TclX_ScancontextObjCmd (clientData, interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 static int
-TclX_ScanmatchObjCmd (clientData, interp, objc, objv)
-    ClientData  clientData;
-    Tcl_Interp *interp;
-    int         objc;
-    Tcl_Obj    *CONST objv[];
+TclX_ScanmatchObjCmd (ClientData clientData,
+                      Tcl_Interp *interp,
+                      int objc, Tcl_Obj *const objv[])
 {
     scanContext_t  *contextPtr, **tableEntryPtr;
     matchDef_t     *newmatch;
@@ -504,9 +490,7 @@ argError:
  *-----------------------------------------------------------------------------
  */
 static int
-SetMatchInfoVar (interp, scanData)
-    Tcl_Interp *interp;
-    scanData_t *scanData;
+SetMatchInfoVar (Tcl_Interp *interp, scanData_t *scanData)
 {
     static char *MATCHINFO = "matchInfo";
     int idx, start, end;
@@ -628,10 +612,7 @@ SetMatchInfoVar (interp, scanData)
  *-----------------------------------------------------------------------------
  */
 static int
-ScanFile (interp, contextPtr, channel)
-    Tcl_Interp    *interp;
-    scanContext_t *contextPtr;
-    Tcl_Channel    channel;
+ScanFile (Tcl_Interp *interp, scanContext_t *contextPtr, Tcl_Channel channel)
 {
     Tcl_DString lineBuf, uniLineBuf;
     int result, matchedAtLeastOne;
@@ -779,8 +760,7 @@ ScanFile (interp, contextPtr, channel)
  *-----------------------------------------------------------------------------
  */
 static void
-ScanFileCloseHandler (clientData)
-    ClientData clientData;
+ScanFileCloseHandler (ClientData clientData)
 {
     ((scanContext_t *) clientData)->fileOpen = FALSE;
 }
@@ -793,11 +773,10 @@ ScanFileCloseHandler (clientData)
  *-----------------------------------------------------------------------------
  */
 static int
-TclX_ScanfileObjCmd (clientData, interp, objc, objv)
-    ClientData  clientData;
-    Tcl_Interp *interp;
-    int         objc;
-    Tcl_Obj    *CONST objv[];
+TclX_ScanfileObjCmd (ClientData clientData,
+                     Tcl_Interp *interp,
+                     int objc,
+                     Tcl_Obj *const objv[])
 {
     scanContext_t *contextPtr, **tableEntryPtr;
     Tcl_Obj       *contextHandleObj, *fileHandleObj, *copyFileHandleObj;
@@ -872,9 +851,7 @@ TclX_ScanfileObjCmd (clientData, interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 static void
-FileScanCleanUp (clientData, interp)
-    ClientData  clientData;
-    Tcl_Interp *interp;
+FileScanCleanUp (ClientData clientData, Tcl_Interp *interp)
 {
     scanContext_t **tableEntryPtr;
     int             walkKey;
@@ -898,8 +875,7 @@ FileScanCleanUp (clientData, interp)
  *-----------------------------------------------------------------------------
  */
 void
-TclX_FilescanInit (interp)
-    Tcl_Interp *interp;
+TclX_FilescanInit (Tcl_Interp *interp)
 {
     void_pt  scanTablePtr;
 
@@ -931,5 +907,4 @@ TclX_FilescanInit (interp)
 			  (Tcl_CmdDeleteProc*) NULL);
 }
 
-
-
+/* vim: set ts=4 sw=4 sts=4 et : */

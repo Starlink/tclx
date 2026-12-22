@@ -2,7 +2,7 @@
 # Modified version of the standard Tcl auto_load_index proc that calls a TclX
 # command load TclX .tndx library indices. 
 #
-# $Id: autoload.tcl,v 1.2 2002/04/02 03:00:14 hobbs Exp $
+# $Id: autoload.tcl,v 1.1 2001/10/24 23:31:48 hobbs Exp $
 # from Tcl: init.tcl,v 1.1.2.4 1998/12/02 20:08:05 welch Exp
 #
 

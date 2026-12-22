@@ -1,7 +1,7 @@
 #-----------------------------------------------------------------------------
 # tclx.tcl -- Extended Tcl initialization.
 #-----------------------------------------------------------------------------
-# $Id: tclx.tcl,v 1.6 2005/11/21 18:37:58 hobbs Exp $
+# $Id: tclx.tcl,v 1.5 2005/11/18 00:05:22 hobbs Exp $
 #-----------------------------------------------------------------------------
 
 namespace eval ::tclx {
@@ -15,37 +15,36 @@ namespace eval ::tclx {
 	}
     }
 
-#  Pick these up using auto_path ?
-#    variable file ""
-#    variable dir  ""
-#    variable libfiles
-#    array set libfiles {
-#	arrayprocs.tcl	1
-#	autoload.tcl	0
-#	buildhelp.tcl	0
-#	buildidx.tcl	0
-#	compat.tcl	1
-#	convlib.tcl	1
-#	edprocs.tcl	1
-#	events.tcl	1
-#	fmath.tcl	1
-#	forfile.tcl	1
-#	globrecur.tcl	1
-#	help.tcl	1
-#	profrep.tcl	1
-#	pushd.tcl	1
-#	setfuncs.tcl	1
-#	showproc.tcl	1
-#	stringfile.tcl	1
-#	tcllib.tcl	0
-#	tclx.tcl	0
-#    }
-#    set dir [file dirname [info script]]
-#    foreach file [array names libfiles] {
-#	if {$libfiles($file)} {
-#	    uplevel \#0 [list source [file join $dir $file]]
-#	}
-#    }
+    variable file ""
+    variable dir  ""
+    variable libfiles
+    array set libfiles {
+	arrayprocs.tcl	1
+	autoload.tcl	0
+	buildhelp.tcl	0
+	buildidx.tcl	0
+	compat.tcl	1
+	convlib.tcl	1
+	edprocs.tcl	1
+	events.tcl	1
+	fmath.tcl	1
+	forfile.tcl	1
+	globrecur.tcl	1
+	help.tcl	1
+	profrep.tcl	1
+	pushd.tcl	1
+	setfuncs.tcl	1
+	showproc.tcl	1
+	stringfile.tcl	1
+	tcllib.tcl	0
+	tclx.tcl	0
+    }
+    set dir [file dirname [info script]]
+    foreach file [array names libfiles] {
+	if {$libfiles($file)} {
+	    uplevel \#0 [list source [file join $dir $file]]
+	}
+    }
 
     if 0 {
 	# A pure Tcl equivalent to TclX's readdir, except that it includes

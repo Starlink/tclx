@@ -5,7 +5,7 @@
  * See the file "LICENSE" for information on usage and redistribution of
  * this file, and for a DISCLAIMER OF ALL WARRANTIES.
  *
- * $Id: tclx.rc,v 8.1 2008/06/29 23:53:57 patthoyts Exp $
+ * $Id: tclole.rc,v 1.1 2007/11/30 22:55:56 pat Exp $
  */
 
 #include <winver.h>

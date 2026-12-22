@@ -12,7 +12,7 @@
  * software for any purpose.  It is provided "as is" without express or
  * implied warranty.
  *-----------------------------------------------------------------------------
- * $Id: tclXwinDup.c,v 1.1 2001/10/24 23:31:50 hobbs Exp $
+ * $Id: tclXwinDup.c,v 8.6 1999/03/31 06:37:54 markd Exp $
  *-----------------------------------------------------------------------------
  */
 
@@ -74,11 +74,10 @@ ConvertChannelName (Tcl_Interp *interp,
  *-----------------------------------------------------------------------------
  */
 Tcl_Channel
-TclXOSDupChannel (interp, srcChannel, mode, targetChannelId)
-    Tcl_Interp *interp;
-    Tcl_Channel srcChannel;
-    int         mode;
-    char       *targetChannelId;
+TclXOSDupChannel (Tcl_Interp *interp,
+                  Tcl_Channel srcChannel,
+                  int         mode,
+                  char       *targetChannelId)
 {
     Tcl_Channel newChannel = NULL;
     int direction;
@@ -175,9 +174,8 @@ TclXOSDupChannel (interp, srcChannel, mode, targetChannelId)
  *-----------------------------------------------------------------------------
  */
 Tcl_Channel
-TclXOSBindOpenFile (interp, fileNum)
-    Tcl_Interp *interp;
-    int         fileNum;
+TclXOSBindOpenFile (Tcl_Interp *interp,
+                    int         fileNum)
 {
     HANDLE fileHandle;
     int mode, isSocket;

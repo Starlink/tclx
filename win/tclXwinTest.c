@@ -13,7 +13,7 @@
  * software for any purpose.  It is provided "as is" without express or
  * implied warranty.
  *-----------------------------------------------------------------------------
- * $Id: tclXwinTest.c,v 1.1 2001/10/24 23:31:50 hobbs Exp $
+ * $Id: tclXwinTest.c,v 8.5 1999/06/23 00:32:42 surles Exp $
  *-----------------------------------------------------------------------------
  */
 

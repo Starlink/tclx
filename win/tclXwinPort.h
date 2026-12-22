@@ -12,7 +12,7 @@
  * software for any purpose.  It is provided "as is" without express or
  * implied warranty.
  *-----------------------------------------------------------------------------
- * $Id: tclXwinPort.h,v 1.3 2005/03/24 05:11:16 hobbs Exp $
+ * $Id: tclXwinPort.h,v 1.2 2002/04/04 06:13:21 hobbs Exp $
  *-----------------------------------------------------------------------------
  */
 

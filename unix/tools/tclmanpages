@@ -13,7 +13,7 @@
 # software for any purpose.  It is provided "as is" without express or
 # implied warranty.
 #------------------------------------------------------------------------------
-# $Id: tclmanpages,v 8.9 2004/12/01 23:30:17 hobbs Exp $
+# $Id: tclmanpages,v 8.8 2001/05/24 19:45:20 andreas_kupries Exp $
 #------------------------------------------------------------------------------
 #
 set docs {

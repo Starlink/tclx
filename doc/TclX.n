@@ -13,7 +13,7 @@
 .\" software for any purpose.  It is provided "as is" without express or
 .\" implied warranty.
 .\"----------------------------------------------------------------------------
-.\" $Id: TclX.n,v 8.23 2004/11/22 21:58:20 hobbs Exp $
+.\" $Id: TclX.n,v 8.22 2004/05/24 22:55:33 hobbs Exp $
 .\"----------------------------------------------------------------------------
 .\"
 .TH "TclX" TCL "" "Tcl"
@@ -144,6 +144,21 @@ not printed.
 If \fBSIGINT\fR is configured to generate a Tcl error, it can be used to
 delete the current command being type without aborting the program in
 progress.
+.RE
+'\"@:
+'\"@:This command is provided by Extended Tcl.
+'\"@endhelp
+'
+'\"@help: tcl/general/coalesce
+'\"@brief: Return the first named variable that exists, or the default value.
+.TP
+\fBcoalesce\fR ?\fI-default value?\fR \fIvar\fR ?\fIvar...\fR?
+.IP
+Iterate through one or more specified variable names. The first variable
+found that actually exists, return the value of that variable.
+If none of the variable names are found to exist, return the default value.
+If none of the variables exist and the default value wasn't specified
+using \fI-default\fR, returns the empty string.
 .RE
 '\"@:
 '\"@:This command is provided by Extended Tcl.
@@ -1086,6 +1101,19 @@ The file must be sorted in ascending order according to the same criteria
 results will occur.
 .sp
 This command does not work on files containing binary data (bytes of zero).
+'\"@:
+'\"@:This command is provided by Extended Tcl.
+'\"@endhelp
+'
+'\"@help: tcl/files/channelfd
+'\"@brief: Get unix fd from TCL channel
+.TP
+\fBchannelfd \fIchannel\fR
+.br
+Get the unix file descriptor, an integer, for \fIchannel\fR using the Tcl_GetChannelHandle API.
+On any error the return value -1.
+.sp
+The \fBchannelfd\fR command is not available on \fBWindows\fR.
 '\"@:
 '\"@:This command is provided by Extended Tcl.
 '\"@endhelp

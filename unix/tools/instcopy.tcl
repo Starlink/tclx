@@ -15,7 +15,7 @@
 # software for any purpose.  It is provided "as is" without express or
 # implied warranty.
 #------------------------------------------------------------------------------
-# $Id: instcopy.tcl,v 8.7 2002/11/12 21:35:31 karll Exp $
+# $Id: instcopy.tcl,v 8.6 2002/09/26 00:23:30 hobbs Exp $
 #------------------------------------------------------------------------------
 #
 # It is run in the following manner:

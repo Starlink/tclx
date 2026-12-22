@@ -15,7 +15,7 @@
  * software for any purpose.  It is provided "as is" without express or
  * implied warranty.
  *-----------------------------------------------------------------------------
- * $Id: tclXunixSock.c,v 8.3 2004/11/23 00:13:14 hobbs Exp $
+ * $Id: tclXunixSock.c,v 8.2 2002/09/26 00:23:30 hobbs Exp $
  *-----------------------------------------------------------------------------
  */
 
@@ -28,14 +28,14 @@
  * Prototypes of internal functions.
  */
 static void
-CloseForError _ANSI_ARGS_((Tcl_Interp *interp,
-                           Tcl_Channel channel,
-                           int         fileNum));
+CloseForError (Tcl_Interp *interp,
+               Tcl_Channel channel,
+               int         fileNum);
 
 static int
-BindFileHandles _ANSI_ARGS_((Tcl_Interp *interp,
-                             unsigned    options,
-                             int         socketFD));
+BindFileHandles (Tcl_Interp *interp,
+                 unsigned    options,
+                 int         socketFD);
 
 
 /*-----------------------------------------------------------------------------
@@ -51,10 +51,9 @@ BindFileHandles _ANSI_ARGS_((Tcl_Interp *interp,
  *-----------------------------------------------------------------------------
  */
 static void
-CloseForError (interp, channel, fileNum)
-    Tcl_Interp *interp;
-    Tcl_Channel channel;
-    int         fileNum;
+CloseForError (Tcl_Interp *interp,
+               Tcl_Channel channel,
+               int         fileNum)
 {
     int saveErrNo = Tcl_GetErrno ();
 
@@ -87,14 +86,11 @@ CloseForError (interp, channel, fileNum)
  *-----------------------------------------------------------------------------
  */
 static int
-BindFileHandles (interp, options, socketFD)
-    Tcl_Interp *interp;
-    unsigned    options;
-    int         socketFD;
+BindFileHandles (Tcl_Interp *interp, unsigned options, int socketFD)
 {
     Tcl_Channel channel;
 
-    channel = Tcl_MakeTcpClientChannel ((ClientData) socketFD);
+    channel = Tcl_MakeTcpClientChannel ((ClientData) (uintptr_t)socketFD);
     Tcl_RegisterChannel (interp, channel);
 
     if (options & SERVER_NOBUF) {
@@ -131,11 +127,10 @@ BindFileHandles (interp, options, socketFD)
  *-----------------------------------------------------------------------------
  */
 static int
-TclX_ServerCreateCmd (clientData, interp, argc, argv)
-    ClientData  clientData;
-    Tcl_Interp *interp;
-    int         argc;
-    char      **argv;
+TclX_ServerCreateCmd (ClientData clientData,
+                      Tcl_Interp *interp,
+                      int argc,
+                      const char **argv)
 {
     int socketFD = -1, nextArg;
     struct sockaddr_in  local;
@@ -198,12 +193,14 @@ TclX_ServerCreateCmd (clientData, interp, argc, argv)
     /*
      * Allocate a reserved port if requested.
      */
+#ifdef HAVE_RRESVPORT
     if (getReserved) {
         int port;
         if (rresvport (&port) < 0)
             goto unixError;
         local.sin_port = port;
     }
+#endif
 
     /*
      * Open a socket and bind an address and port to it.
@@ -224,7 +221,7 @@ TclX_ServerCreateCmd (clientData, interp, argc, argv)
     if (listen (socketFD, backlog) < 0)
         goto unixError;
 
-    channel = Tcl_MakeTcpClientChannel ((ClientData) socketFD);
+    channel = Tcl_MakeTcpClientChannel ((ClientData) (uintptr_t) socketFD);
     Tcl_RegisterChannel (interp, channel);
 
     TclX_AppendObjResult (interp, Tcl_GetChannelName (channel), (char *) NULL);
@@ -258,15 +255,15 @@ TclX_ServerCreateCmd (clientData, interp, argc, argv)
  *-----------------------------------------------------------------------------
  */
 static int
-TclX_ServerAcceptCmd (clientData, interp, argc, argv)
-    ClientData  clientData;
-    Tcl_Interp *interp;
-    int         argc;
-    char      **argv;
+TclX_ServerAcceptCmd (ClientData clientData,
+                      Tcl_Interp *interp,
+                      int argc,
+                      const char **argv)
 {
     Tcl_Channel          channel;
     unsigned             options;
-    int                  acceptSocketFD, addrLen;
+    int                  acceptSocketFD;
+    socklen_t            addrLen;
     int                  socketFD = -1;
     int                  nextArg;
     struct sockaddr_in   connectSocket;
@@ -351,8 +348,7 @@ TclX_ServerAcceptCmd (clientData, interp, argc, argv)
  *-----------------------------------------------------------------------------
  */
 void
-TclX_ServerInit (interp)
-    Tcl_Interp *interp;
+TclX_ServerInit (Tcl_Interp *interp)
 {
     /*
      * These commands are deprecated in favor of the Tcl socket -server
@@ -360,9 +356,9 @@ TclX_ServerInit (interp)
      * compatibility procs.
      */
     Tcl_CreateCommand (interp, "server_accept", TclX_ServerAcceptCmd,
-                       (ClientData) NULL, (void (*)()) NULL);
+                       (ClientData) NULL, (Tcl_CmdDeleteProc *) NULL);
     Tcl_CreateCommand (interp, "server_create", TclX_ServerCreateCmd,
-                       (ClientData) NULL, (void (*)()) NULL);
+                       (ClientData) NULL, (Tcl_CmdDeleteProc *) NULL);
 }
 
-
+/* vim: set ts=4 sw=4 sts=4 et : */

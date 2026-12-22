@@ -13,23 +13,23 @@
  * software for any purpose.  It is provided "as is" without express or
  * implied warranty.
  *-----------------------------------------------------------------------------
- * $Id: tclXwinCmds.c,v 1.2 2002/04/04 06:13:02 hobbs Exp $
+ * $Id: tclXwinCmds.c,v 1.1 2001/10/24 23:31:50 hobbs Exp $
  *-----------------------------------------------------------------------------
  */
 
 #include "tclExtdInt.h"
 
 static int 
-TclX_ChrootObjCmd _ANSI_ARGS_((ClientData clientData,
-                              Tcl_Interp *interp, 
+TclX_ChrootObjCmd (ClientData clientData,
+				  Tcl_Interp *interp, 
 			      int         objc,
-			      Tcl_Obj     *CONST objv[]));
+			      Tcl_Obj     *const objv[]);
 
 static int 
-TclX_TimesObjCmd _ANSI_ARGS_((ClientData   clientData,
-                             Tcl_Interp  *interp,
-			     int          objc,
-			     Tcl_Obj      *CONST objv[]));
+TclX_TimesObjCmd (ClientData   clientData,
+				 Tcl_Interp  *interp,
+				 int          objc,
+				 Tcl_Obj      *const objv[]);
 
 
 /*-----------------------------------------------------------------------------
@@ -41,7 +41,7 @@ static int
 TclX_ChrootObjCmd (ClientData  clientData,
                   Tcl_Interp *interp,
                   int         objc,
-                  Tcl_Obj   *CONST objv[])
+                  Tcl_Obj   *const objv[])
 {
     return TclXNotAvailableObjError (interp, objv [0]);
 }
@@ -55,7 +55,7 @@ static int
 TclX_TimesObjCmd (ClientData  clientData,
                  Tcl_Interp *interp,
                  int         objc,
-                 Tcl_Obj   *CONST objv[])
+                 Tcl_Obj   *const objv[])
 {
     return TclXNotAvailableObjError (interp, objv [0]);
 }
@@ -66,8 +66,7 @@ TclX_TimesObjCmd (ClientData  clientData,
  *-----------------------------------------------------------------------------
  */
 void
-TclX_PlatformCmdsInit (interp)
-    Tcl_Interp *interp;
+TclX_PlatformCmdsInit (Tcl_Interp *interp)
 {
     Tcl_CreateObjCommand (interp,
 			  "chroot",

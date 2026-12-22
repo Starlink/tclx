@@ -12,7 +12,7 @@
  * software for any purpose.  It is provided "as is" without express or
  * implied warranty.
  *-----------------------------------------------------------------------------
- * $Id: tclXfstat.c,v 1.1 2001/10/24 23:31:48 hobbs Exp $
+ * $Id: tclXfstat.c,v 8.9 1999/03/31 06:37:44 markd Exp $
  *-----------------------------------------------------------------------------
  */
 #include "tclExtdInt.h"
@@ -50,31 +50,31 @@ static struct {
  * Prototypes of internal functions.
  */
 static char *
-StrFileType _ANSI_ARGS_((struct stat  *statBufPtr));
+StrFileType (struct stat  *statBufPtr);
 
 static void
-ReturnStatList _ANSI_ARGS_((Tcl_Interp   *interp,
-                            int           ttyDev,
-                            struct stat  *statBufPtr));
+ReturnStatList (Tcl_Interp   *interp,
+                int           ttyDev,
+                struct stat  *statBufPtr);
 
 static int
-ReturnStatArray _ANSI_ARGS_((Tcl_Interp   *interp,
-                             int           ttyDev,
-                             struct stat  *statBufPtr,
-                             Tcl_Obj      *arrayObj));
+ReturnStatArray (Tcl_Interp   *interp,
+                 int           ttyDev,
+                 struct stat  *statBufPtr,
+                 Tcl_Obj      *arrayObj);
 
 static int
-ReturnStatItem _ANSI_ARGS_((Tcl_Interp   *interp,
-                            Tcl_Channel   channel,
-                            int           ttyDev,
-                            struct stat  *statBufPtr,
-                            char         *itemName));
+ReturnStatItem (Tcl_Interp   *interp,
+                Tcl_Channel   channel,
+                int           ttyDev,
+                struct stat  *statBufPtr,
+                char         *itemName);
 
 static int 
-TclX_FstatObjCmd _ANSI_ARGS_((ClientData clientData, 
-                              Tcl_Interp *interp,
-                              int objc,
-                              Tcl_Obj *CONST objv[]));
+TclX_FstatObjCmd (ClientData clientData, 
+                  Tcl_Interp *interp,
+                  int objc,
+                  Tcl_Obj *const objv[]);
 
 
 /*-----------------------------------------------------------------------------
@@ -90,8 +90,7 @@ TclX_FstatObjCmd _ANSI_ARGS_((ClientData clientData,
  *-----------------------------------------------------------------------------
  */
 static char *
-StrFileType (statBufPtr)
-    struct stat  *statBufPtr;
+StrFileType (struct stat *statBufPtr)
 {
     int idx;
 
@@ -115,10 +114,7 @@ StrFileType (statBufPtr)
  *-----------------------------------------------------------------------------
  */
 static void
-ReturnStatList (interp,ttyDev, statBufPtr)
-    Tcl_Interp   *interp;
-    int           ttyDev;
-    struct stat  *statBufPtr;
+ReturnStatList (Tcl_Interp *interp, int ttyDev, struct stat *statBufPtr)
 {
     Tcl_Obj *keylPtr = TclX_NewKeyedListObj ();
     
@@ -165,11 +161,10 @@ ReturnStatList (interp,ttyDev, statBufPtr)
  *-----------------------------------------------------------------------------
  */
 static int
-ReturnStatArray (interp, ttyDev, statBufPtr, arrayObj)
-    Tcl_Interp   *interp;
-    int           ttyDev;
-    struct stat  *statBufPtr;
-    Tcl_Obj      *arrayObj;
+ReturnStatArray (Tcl_Interp *interp,
+                 int ttyDev,
+                 struct stat *statBufPtr,
+                 Tcl_Obj *arrayObj)
 {
     char *varName = Tcl_GetStringFromObj (arrayObj, NULL);
 
@@ -256,12 +251,11 @@ ReturnStatArray (interp, ttyDev, statBufPtr, arrayObj)
  *-----------------------------------------------------------------------------
  */
 static int
-ReturnStatItem (interp, channel, ttyDev, statBufPtr, itemName)
-    Tcl_Interp   *interp;
-    Tcl_Channel   channel;
-    int           ttyDev;
-    struct stat  *statBufPtr;
-    char         *itemName;
+ReturnStatItem (Tcl_Interp   *interp,
+                Tcl_Channel   channel,
+                int           ttyDev,
+                struct stat  *statBufPtr,
+                char         *itemName)
 {
     Tcl_Obj *objPtr;
 
@@ -318,12 +312,11 @@ ReturnStatItem (interp, channel, ttyDev, statBufPtr, itemName)
  *         fstat fileId ?item?|?stat arrayvar?
  *-----------------------------------------------------------------------------
  */
-static int
-TclX_FstatObjCmd (clientData, interp, objc, objv)
-    ClientData  clientData;
-    Tcl_Interp *interp;
-    int         objc;
-    Tcl_Obj    *CONST objv[];
+static int 
+TclX_FstatObjCmd (ClientData clientData, 
+                  Tcl_Interp *interp,
+                  int objc,
+                  Tcl_Obj *const objv[])
 {
     Tcl_Channel channel;
     struct stat statBuf;
@@ -372,8 +365,7 @@ TclX_FstatObjCmd (clientData, interp, objc, objv)
  *-----------------------------------------------------------------------------
  */
 void
-TclX_FstatInit (interp)
-    Tcl_Interp *interp;
+TclX_FstatInit (Tcl_Interp *interp)
 {
     Tcl_CreateObjCommand (interp,
                           "fstat",
@@ -381,3 +373,5 @@ TclX_FstatInit (interp)
                           (ClientData) NULL,
                           (Tcl_CmdDeleteProc*) NULL);
 }
+
+/* vim: set ts=4 sw=4 sts=4 et : */

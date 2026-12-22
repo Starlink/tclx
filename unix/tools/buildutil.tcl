@@ -12,7 +12,7 @@
 # software for any purpose.  It is provided "as is" without express or
 # implied warranty.
 #------------------------------------------------------------------------------
-# $Id: buildutil.tcl,v 8.8 2000/07/14 18:08:03 welch Exp $
+# $Id: buildutil.tcl,v 8.7 1999/03/31 06:37:59 markd Exp $
 #------------------------------------------------------------------------------
 #
 
